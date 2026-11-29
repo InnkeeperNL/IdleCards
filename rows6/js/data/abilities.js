@@ -13005,7 +13005,7 @@ var all_abilities = {
 				projectile_target: 	'deck',
 				type: 				'reduce_ready_time',
 				subtypes: 			['hasten','deck_control'],
-				amount: 			1,
+				amount: 			'ability_level',
 				side: 				'ally',
 			}
 		},
