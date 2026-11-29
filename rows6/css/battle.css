@@ -1276,8 +1276,8 @@
 	border: none;
 }
 
-.landscape .battle_container .unit.hand_card.deck_slot.side_1{top: 	-10px;top: -1.5%;bottom:auto;}
-.landscape .battle_container .unit.hand_card.deck_slot.side_2{top: 	520px;top: 87%;bottom:auto;}
+.landscape .battle_container .unit.hand_card.deck_slot.side_1{left: 7%;top: -1.5%;bottom:auto;}
+.landscape .battle_container .unit.hand_card.deck_slot.side_2{left: 7%;top: 87%;bottom:auto;}
 
 .portrait .battle_container .unit.hand_card.deck_slot.side_1{top: 0%;left: 16%;right:auto;}
 .portrait .battle_container .unit.hand_card.deck_slot.side_2{top: 0%;left: 84%;right:auto;}

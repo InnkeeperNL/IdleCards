@@ -748,6 +748,25 @@ var all_chained_achievements = {
 		card_back: 		'miner',
 		steps: 			4,
 	},
+	elusive:{
+		name: 			'elusive',
+		description: 	'Have allies avoid an enemy ability in any way {MIN_AMOUNT} time(s) in a single battle.',
+		objective: 		'ally_performed_evade_times',
+		min_amount: 	10,
+		amount: 		1,
+		hide_amount: 	true,
+		reset_if_incomplete: true,
+		rewards:{
+			0:{
+				reward_id: 			'stash',
+				reward_amount: 		1
+			},
+		},
+		card_back: 		'eagle',
+		steps: 			4,
+		step_effect: 	'min_amount',
+		step_amount: 	10,
+	},
 	empower:{
 		name: 			'empower',
 		description: 	'Have allies empower an ally {AMOUNT} time(s).',
@@ -929,6 +948,7 @@ var all_chained_achievements = {
 		steps: 			5,
 		step_effect: 	'min_amount',
 		step_amount: 	5,
+		no_quest: 		true,
 	},
 	homebound:{
 		name: 			'homebound',
@@ -1074,6 +1094,25 @@ var all_chained_achievements = {
 		},
 		card_back: 		'pile_of_junk',
 		steps: 			4,
+	},
+	overdrive:{
+		name: 			'overdrive',
+		description: 	'Have allies gain power by destroying something {MIN_AMOUNT} time(s) in a single battle.',
+		objective: 		'ally_performed_adrenaline_times',
+		min_amount: 	5,
+		amount: 		1,
+		hide_amount: 	true,
+		reset_if_incomplete: true,
+		rewards:{
+			0:{
+				reward_id: 			'stash',
+				reward_amount: 		1
+			},
+		},
+		card_back: 		'laurel_charm',
+		steps: 			4,
+		step_effect: 	'min_amount',
+		step_amount: 	5,
 	},
 	poison:{
 		name: 			'poison',
@@ -1349,6 +1388,25 @@ var all_chained_achievements = {
 		},
 		card_back: 		'beggar',
 		steps: 			4,
+	},
+	sustainable:{
+		name: 			'sustainable',
+		description: 	'Have allies increase the health of an ally {AMOUNT} time(s) in a single battle.',
+		objective: 		'ally_performed_bolster_times',
+		min_amount: 	10,
+		amount: 		1,
+		hide_amount: 	true,
+		reset_if_incomplete: true,
+		rewards:{
+			0:{
+				reward_id: 			'stash',
+				reward_amount: 		1
+			},
+		},
+		card_back: 		'death_cleric',
+		steps: 			4,
+		step_effect: 	'min_amount',
+		step_amount: 	10,
 	},
 	tactician:{
 		name: 			'tactician',

@@ -1148,7 +1148,7 @@ function reset_achievements(){
 			{
 				var temp_achievement_id = achievement_id.replaceAll('_1','');
 				eachoa(gamedata['quests'], function(quest_key, quest_info){
-					if(quest_info['quest_id'] == temp_achievement_id)
+					if(quest_info['quest_id'] == temp_achievement_id && quest_info['progress'] < quest_info['amount'])
 					{
 						gamedata['quests'][quest_key]['progress'] = 0;
 					}

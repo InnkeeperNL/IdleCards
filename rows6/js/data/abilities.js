@@ -8701,6 +8701,7 @@ var all_abilities = {
 		base_cost:{
 			base_cost_id: 'burn',
 			base_cost_factor: 1,
+			base_cost_spell_factor: 0.25,
 		},
 		ability_level_cost_factors:{
 			reap_ally: 		2,
@@ -10444,7 +10445,7 @@ var all_abilities = {
 	},
 	hide_ally:{
 		ability_subtypes: ['evade'],
-		description: 	'Grants {LEVEL} ally unit(s) stealth. If used by a unit, this cannot target itself.',
+		description: 	'Grants {LEVEL} ally unit(s) or your hero stealth. If used by a unit, this cannot target itself.',
 		cannot_proc_while_stunned: true,
 		do_not_pause_between: 	true,
 		proc_amount: 	'ability_level',
@@ -10452,6 +10453,15 @@ var all_abilities = {
 		targets:	{
 			0:{
 				target: 		'unit',
+				target_amount: 	1,
+				position: 		'random',
+				not_self: 		true,
+				max_abilities: 	{stealth: 0},
+				min_hp: 		1,
+				side: 			'ally'
+			},
+			1:{
+				target: 		'hero',
 				target_amount: 	1,
 				position: 		'random',
 				not_self: 		true,
@@ -12975,6 +12985,38 @@ var all_abilities = {
 		level_cost: 	2,
 		level_cost_artifact: 4,
 	},
+	quick_draws:{
+		description: 	'When you draw a card, this reduces the time left of that card by {LEVEL}.',
+		proc: 			'ally_card_drawn',
+		cannot_proc_while_stunned: true,
+		targets:	{
+			0:{
+				target: 			'card',
+				target_amount: 		1,
+				status: 			'hand',
+				origin_unit: 		true,
+				can_target_zero: 	true,
+				side: 				'ally',
+			},
+		},
+		effects:{
+			0:{
+				projectile: 		'hasten',
+				projectile_target: 	'deck',
+				type: 				'reduce_ready_time',
+				subtypes: 			['hasten','deck_control'],
+				amount: 			1,
+				side: 				'ally',
+			}
+		},
+		animation: 		'combat_zoom',
+		base_cost:{
+			base_cost_id: 		'hasten',
+			base_cost_factor: 	1,
+			base_cost_artifact_factor: 2,
+			base_cost_spell_factor: 0.5,
+		},
+	},
 	quicken_poison:{
 		description: 	'Deals {LEVEL} piercing damage to a random poisoned enemy unit or hero multiplied by the poison it suffers.',
 		cannot_proc_while_stunned: true,
@@ -13461,7 +13503,6 @@ var all_abilities = {
 		cannot_proc_while_stunned: true,
 		reduce_skill_after_use: 	'reclaim_creature',
 		proc_amount: 	'ability_level',
-		hero_tactics: 	['draw_cards_ability','type_creature'],
 		targets:	{
 			0:{
 				target: 		'card',
@@ -13482,8 +13523,13 @@ var all_abilities = {
 			}
 		},
 		animation: 			'combat_zoom',
-		level_cost: 		2,
-		level_cost_spell: 	0.5,
+		base_cost:{
+			base_cost_id: 		'draw',
+			base_cost_factor: 	0.2,
+		},
+		ability_level_cost_factors:{
+			draw_cards: 		2,
+		},
 	},
 	reclaim_creatures:{
 		description: 	'Has a {LEVEL}0% chance to return a creature card in your grave to your deck.',
