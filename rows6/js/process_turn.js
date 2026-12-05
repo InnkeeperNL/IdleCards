@@ -2064,6 +2064,10 @@ function check_ability_can_fire(unit_id, current_ability, level, origin_id){
 		{
 			ability_can_fire = false;
 		}
+		if(current_ability['min_double_free_slots'] != undefined && count_double_free_slots() < current_ability['min_double_free_slots'])
+		{
+			ability_can_fire = false;
+		}
 		if(battle_info.combat_units[unit_id]['current_health'] == 0 && battle_info.combat_units[unit_id]['health'] !== false && (current_ability['proc_while_dead'] == undefined || current_ability['proc_while_dead'] == false))
 		{
 			ability_can_fire = false;

@@ -626,7 +626,7 @@ var all_abilities = {
 			0:{
 				projectile: 	'power',
 				type: 			'increase_power',
-				subtypes: 		['empower_ally','awaken','enrage'],
+				subtypes: 		['empower_any','empower_self','awaken','enrage'],
 				amount: 		'ability_level'
 			},
 		},
@@ -7033,7 +7033,7 @@ var all_abilities = {
 		animation: 			'combat_zoom',
 		base_cost:{
 			base_cost_id: 'bolster',
-			base_cost_factor: 0.75,
+			base_cost_factor: 0.5,
 		},
 	},
 	enlarge_creature:{
@@ -7271,7 +7271,7 @@ var all_abilities = {
 			0:{
 				projectile: 	'power',
 				type: 			'increase_power',
-				subtypes: 		['empower_any','enrage','empower_ally'],
+				subtypes: 		['empower_any','enrage','empower_self'],
 				amount: 		1,
 			},
 		},
@@ -7304,7 +7304,7 @@ var all_abilities = {
 			0:{
 				projectile: 	'power',
 				type: 			'grant_temp_power',
-				subtypes: 		['empower_any','enrage','empower_ally'],
+				subtypes: 		['empower_any','enrage','empower_self'],
 				amount: 		1,
 			},
 		},
@@ -10942,7 +10942,8 @@ var all_abilities = {
 		animation: 		'combat_zoom',
 		base_cost:{
 			base_cost_id: 'burn',
-			base_cost_factor: 0.3,
+			base_cost_factor: 0.75/10,
+			base_cost_artifact_factor: 1.5/10,
 		},
 	},
 	incinerate:{
@@ -15069,7 +15070,7 @@ var all_abilities = {
 			0:{
 				projectile: 	'power',
 				type: 			'increase_power',
-				subtypes: 		['empower_any','empower_ally'],
+				subtypes: 		['empower_any','empower_self'],
 				amount: 		1,
 			},
 		},
@@ -16451,6 +16452,9 @@ var all_abilities = {
 		base_cost:{
 			base_cost_id: 	'strike',
 			base_cost_factor: 0.25,
+		},
+		ability_level_cost_factors:{
+			retreat_on_kill: 		2,
 		},
 		average_hits: 	1,
 	},
@@ -18234,7 +18238,8 @@ var all_abilities = {
 		animation: 		'combat_zoom',
 		base_cost:{
 			base_cost_id: 'poison',
-			base_cost_factor: 0.2,
+			base_cost_factor: 0.75/10,
+			base_cost_artifact_factor: 1.5/10,
 		},
 	},
 	victory_rush:{
