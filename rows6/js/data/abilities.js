@@ -18444,12 +18444,12 @@ var all_abilities = {
 		average_hits: 	1,
 	},
 	weaken:{
-		description: 	'The enemy unit with the highest power looses {LEVEL} power temporarily.',
+		description: 	'The enemy with the highest power looses {LEVEL} power temporarily.',
 		cannot_proc_while_stunned: true,
 		scales: 		true,
 		targets:	{
 			0:{
-				target: 		'unit',
+				target: 		'unit_or_hero',
 				target_amount: 	1,
 				position: 		'random',
 				not_self: 		true,
@@ -18477,13 +18477,13 @@ var all_abilities = {
 		},
 	},
 	weaken_all:{
-		description: 	'All enemy units with power loose {LEVEL} power temporarily.',
+		description: 	'All enemies with power loose {LEVEL} power temporarily.',
 		cannot_proc_while_stunned: true,
 		scales: 		true,
 		targets:	{
 			0:{
-				target: 		'unit',
-				target_amount: 	5,
+				target: 		'unit_or_hero',
+				target_amount: 	6,
 				position: 		'random',
 				not_self: 		true,
 				min_hp: 		1,
