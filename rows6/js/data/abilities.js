@@ -25,6 +25,7 @@ var ability_base_costs = {
 	stun: 		6,
 	summon: 	12,
 	thorns: 	1,
+	weaken: 	2,
 }
 
 var all_abilities = {
@@ -2372,7 +2373,7 @@ var all_abilities = {
 		animation: 			'combat_zoom',
 		base_cost:{
 			base_cost_id: 'burn',
-			base_cost_factor: 1,
+			base_cost_factor: 0.5,
 			base_cost_spell_factor: 0.25,
 		},
 		level_cost_cum: true,
@@ -12373,11 +12374,12 @@ var all_abilities = {
 			0:{
 				projectile: 	'voodoo',
 				type: 			'damage',
+				subtypes: 		['pay_life'],
 				amount: 		'ability_level',
 			},
 		},
-		level_cost: 	-1,
-		level_cost_spell: 	-2,
+		level_cost: 	-0.5,
+		level_cost_spell: 	-1,
 	},
 	pilfer:{
 		description: 	'Gain control over an enemy artifact. Can only be used up to {LEVEL} time(s) and only if you have less than 5 artifacts in play.',
@@ -18441,36 +18443,7 @@ var all_abilities = {
 		level_cost: 	3,
 		average_hits: 	1,
 	},
-	weaken_all:{
-		description: 	'All enemy units with power loose {LEVEL} power temporarily.',
-		cannot_proc_while_stunned: true,
-		scales: 		true,
-		targets:	{
-			0:{
-				target: 		'unit',
-				target_amount: 	5,
-				position: 		'random',
-				not_self: 		true,
-				min_hp: 		1,
-				min_power: 		1,
-				side: 			'enemy'
-			},
-		},
-		effects:{
-			0:{
-				projectile: 	'lull',
-				type: 			'grant_temp_power',
-				subtypes: 		['weaken','weaken_enemy'],
-				amount: 		'ability_level',
-				amount_factor: 	-1,
-			},
-		},
-		animation: 			'combat_zoom',
-		level_cost: 		6,
-		level_cost_spell: 	1.5,
-		level_cost_hero: 	4,
-	},
-	weakness:{
+	weaken:{
 		description: 	'The enemy unit with the highest power looses {LEVEL} power temporarily.',
 		cannot_proc_while_stunned: true,
 		scales: 		true,
@@ -18488,7 +18461,7 @@ var all_abilities = {
 		},
 		effects:{
 			0:{
-				projectile: 	'lull',
+				projectile: 	'voodoo',
 				type: 			'grant_temp_power',
 				subtypes: 		['weaken','weaken_enemy'],
 				amount: 		'ability_level',
@@ -18496,9 +18469,74 @@ var all_abilities = {
 			},
 		},
 		animation: 			'combat_zoom',
-		level_cost: 		2,
-		level_cost_spell: 	0.5,
-		level_cost_hero: 	2,
+		base_cost:{
+			base_cost_id: 		'weaken',
+			base_cost_factor: 	1,
+			base_cost_hero_factor: 2,
+			base_cost_spell_factor: 	1/4,
+		},
+	},
+	weaken_all:{
+		description: 	'All enemy units with power loose {LEVEL} power temporarily.',
+		cannot_proc_while_stunned: true,
+		scales: 		true,
+		targets:	{
+			0:{
+				target: 		'unit',
+				target_amount: 	5,
+				position: 		'random',
+				not_self: 		true,
+				min_hp: 		1,
+				min_power: 		1,
+				side: 			'enemy'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'voodoo',
+				type: 			'grant_temp_power',
+				subtypes: 		['weaken','weaken_enemy'],
+				amount: 		'ability_level',
+				amount_factor: 	-1,
+			},
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 		'weaken',
+			base_cost_factor: 	3,
+			base_cost_spell_factor: 	3/4,
+		},
+	},
+	weakening_touch:{
+		description: 	'Any enemy damaged by this looses {LEVEL} power temporarily.',
+		proc: 			'dealt_damage',
+		scales: 		true,
+		proc_while_dead: true,
+		targets:	{
+			0:{
+				target: 	'unit_or_hero',
+				target_amount: 1,
+				position: 	'random',
+				origin_unit: true,
+				min_power: 	1,
+				side: 		'enemy'
+			},
+		},
+		effects:{
+			0:{
+				target_projectile: 	'voodoo',
+				type: 			'grant_temp_power',
+				subtypes: 		['weaken','weaken_enemy'],
+				amount: 		'ability_level',
+				amount_factor: 	-1,
+			},
+		},
+		//animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 		'weaken',
+			base_cost_factor: 	0.5,
+			base_cost_hero_factor: 1,
+		},
 	},
 	wither:{
 		description: 	'Reduces the maximum health of a random enemy unit by {LEVEL}. Will target the enemy hero if there are no enemy units.',
@@ -18696,7 +18734,6 @@ var all_abilities = {
 		proc: 			'dealt_damage',
 		proc_while_dead: true,
 		proc_amount: 	1,
-		hero_tactics: 	['reveal_ability','stun_ability','wither_ability'],
 		targets:	{
 			0:{
 				target: 	'unit_or_hero',
