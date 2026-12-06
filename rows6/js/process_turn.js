@@ -3802,17 +3802,24 @@ function move_to_deck(target_id, effect, origin_id){
 	}
 }
 
-function set_status(target_id, effect, origin_id){
-	var current_unit = battle_info.combat_units[origin_id];
-	var target_side = current_unit['side'];
-	
-	if((effect['side'] == 'ally' && current_unit['side'] == 2) || (effect['side'] == 'enemy' && current_unit['side'] == 1))
+function set_status(target_id, effect, origin_id, forced_side){
+	if(forced_side == undefined)
 	{
-		target_side = 2;
+		var current_unit = battle_info.combat_units[origin_id];
+		var target_side = current_unit['side'];
+		
+		if((effect['side'] == 'ally' && current_unit['side'] == 2) || (effect['side'] == 'enemy' && current_unit['side'] == 1))
+		{
+			target_side = 2;
+		}
+		if((effect['side'] == 'ally' && current_unit['side'] == 1) || (effect['side'] == 'enemy' && current_unit['side'] == 2))
+		{
+			target_side = 1;
+		}
 	}
-	if((effect['side'] == 'ally' && current_unit['side'] == 1) || (effect['side'] == 'enemy' && current_unit['side'] == 2))
+	else
 	{
-		target_side = 1;
+		target_side = forced_side;
 	}
 	var old_status = battle_info['deck_' + target_side][target_id]['status'] + '';
 	if(old_status == 'hand')
@@ -7667,8 +7674,9 @@ function play_card(side, card_id, forced_play, origin_unit){
 		all_timeouts[timeout_key] = setTimeout(function(){
 			$('.hand_slot_' + temp_hand_slot + '.side_' + temp_t + ' .card_time').html(temp_time_left);
 		},total_timeout);
-		
+
 		check_ability_procs(side, 'card_not_played', card_id);
+
 	}
 	else
 	{

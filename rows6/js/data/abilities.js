@@ -5020,6 +5020,33 @@ var all_abilities = {
 		level_cost: 	5,
 		level_cost_artifact: 2.5,
 	},
+	destroy_stunned:{
+		description: 	'Destroys {LEVEL} stunned enemy unit(s).',
+		cannot_proc_while_stunned: true,
+		proc_amount: 	1,
+		targets:	{
+			0:{
+				target: 	'unit',
+				target_amount: 'ability_level',
+				position: 	'random',
+				has_effect: 	{effect_name: 'stunned', amount: 1, limit: 'min'},
+				side: 		'enemy'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 'death',
+				type: 		'destroy',
+				subtypes: 	['destroy'],
+				amount: 	1,
+			},
+		},
+		animation: 		'combat_zoom',
+		base_cost:{
+			base_cost_id: 'destroy',
+			base_cost_factor: 0.25,
+		},
+	},
 	destroy_non_flying:{
 		name: 			'destroy non-flying',
 		description: 	'Destroys {LEVEL} random enemy unit(s) without the flying ability.',
@@ -5257,6 +5284,30 @@ var all_abilities = {
 			base_cost_factor: 	-0.2,
 		},
 		cost_adjustment: 	22
+	},
+	self_destruct:{
+		name: 			'self-destruct',
+		description: 	'This destroys itself.',
+		targets:	{
+			0:{
+				target: 		'any',
+				target_amount: 	1,
+				position: 		'self',
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'death',
+				type: 			'destroy',
+				subtypes: 		[],
+				amount: 		1,
+			},
+			
+		},
+		animation: 			'combat_zoom',
+		level_cost: 	-1,
+		cost_factor: 	'full',
 	},
 	discard_unplayed:{
 		description: 	'When any ally card fails to be played, this moves that card to your grave. Can be used once each round.',
@@ -7967,6 +8018,37 @@ var all_abilities = {
 		base_cost:{
 			base_cost_id: 'hasten',
 			base_cost_factor: 0.25,
+		},
+		animation: 			'combat_zoom',
+		ability_level_cost_factors:{
+			resurrect: 		2,
+		},
+	},
+	final_hasten_all:{
+		description: 	'When destroyed, reduces the time left of all cards in your hand by {LEVEL}.',
+		proc: 			'own_death',
+		proc_while_dead: true,
+		targets:	{
+			0:{
+				target: 		'card',
+				target_amount: 	10,
+				status: 		'hand',
+				side: 			'ally',
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'hasten',
+				projectile_target: 'deck',
+				type: 			'reduce_ready_time',
+				subtypes: 		['hasten','deck_control'],
+				amount: 		'ability_level',
+				side: 			'ally',
+			}
+		},
+		base_cost:{
+			base_cost_id: 'hasten',
+			base_cost_factor: 0.25*10,
 		},
 		animation: 			'combat_zoom',
 		ability_level_cost_factors:{
@@ -17159,7 +17241,8 @@ var all_abilities = {
 		animation: 	'combat_zoom',
 		base_cost:{
 			base_cost_id: 		'summon',
-			base_cost_factor: 	0.3,
+			base_cost_factor: 	1,
+			base_cost_spell_factor: 0.25,
 		},
 	},
 	summon_insects:{
