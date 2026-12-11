@@ -3902,7 +3902,6 @@ var all_abilities = {
 		description: 	'Applies {LEVEL} curse to all enemy units and the enemy hero.{CURSE}',
 		do_not_pause_between: true,
 		cannot_proc_while_stunned: true,
-		hero_tactics: 	['projectile_ability','blast_ability'],
 		targets:	{
 			0:{
 				target: 		'unit_or_hero',
@@ -3959,6 +3958,37 @@ var all_abilities = {
 			base_cost_id: 'curse',
 			base_cost_factor: 3,
 			base_cost_spell_factor: 0.75,
+		}
+	},
+	curse_all_on_kill:{
+		description: 	'When this destroys something, this applies {LEVEL} curse to all enemy units and the enemy hero.{CURSE}',
+		proc: 			'kill',
+		do_not_pause_between: true,
+		cannot_proc_while_stunned: true,
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	6,
+				position: 		'random',
+				min_hp: 		1,
+				side: 			'enemy',
+			},
+		},
+		effects:{
+			0:{
+				pause_before: 	500,
+				projectile: 	'curse',
+				type: 			'apply_curse',
+				subtypes: 		['magical','curse'],
+				amount: 		'ability_level',
+			}
+		},
+		animation: 	'combat_zoom',
+		base_cost:{
+			base_cost_id: 'curse',
+			base_cost_factor: 3/4,
+			base_cost_hero_factor: 3.25/4,
+			base_cost_spell_factor: 0.75/4,
 		}
 	},
 	curse_arrivals:{
@@ -5400,6 +5430,37 @@ var all_abilities = {
 			base_cost_id: 'doom',
 			base_cost_factor: 2,
 			level_cost_spell: 0.5,
+		},
+	},
+	doom_all_on_kill:{
+		description: 	'When this destroys something, this applies {LEVEL} doom to all enemy units.{DOOM}',
+		proc: 			'kill',
+		cannot_proc_while_stunned: true,
+		do_not_pause_between: 	true,
+		targets:	{
+			0:{
+				target: 		'unit',
+				target_amount: 	5,
+				position: 		'random',
+				has_effect: 	{effect_name: 'doom', amount: 9, limit: 'max'},
+				min_hp: 		1,
+				side: 			'enemy'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'doom',
+				type: 			'apply_doom',
+				subtypes: 		['magical','doom'],
+				amount: 		'ability_level',
+				increase_timeout: 500,
+			}
+		},
+		animation: 	'combat_zoom',
+		base_cost:{
+			base_cost_id: 'doom',
+			base_cost_factor: 2/4,
+			level_cost_spell: 0.5/4,
 		},
 	},
 	doom_ally:{

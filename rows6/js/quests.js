@@ -197,7 +197,9 @@ function show_daily_quests(){
 			}
 			else
 			{
-				parsed_quest += check_plural(quest_info['description'].split("{AMOUNT}").join(current_quest_info['amount']), current_quest_info['amount']) + '<br/>';
+				var parsed_quest_text = quest_info['description'].split("{AMOUNT}").join(numberWithCommas(current_quest_info['amount']));
+					parsed_quest_text = parsed_quest_text.split("{MIN_AMOUNT}").join(numberWithCommas(current_quest_info['amount']));
+				parsed_quest += check_plural(parsed_quest_text, numberWithCommas(current_quest_info['amount'])) + '<br/>';
 				parsed_quest += '<span class="claimed_text">CLAIMED</span>';
 				//parsed_quest += 'Progress: ' + current_quest_info['progress'];
 				/*var time_quest_complete = new Date(current_quest_info['completed']);
@@ -1151,6 +1153,12 @@ function reset_achievements(){
 					if(quest_info['quest_id'] == temp_achievement_id && quest_info['progress'] < quest_info['amount'])
 					{
 						gamedata['quests'][quest_key]['progress'] = 0;
+					}
+				});
+				eachoa(gamedata['daily_quests'], function(quest_key, quest_info){
+					if(quest_info['quest_id'] == temp_achievement_id && quest_info['progress'] < quest_info['amount'])
+					{
+						gamedata['daily_quests'][quest_key]['progress'] = 0;
 					}
 				});
 			}
