@@ -11398,6 +11398,37 @@ var all_abilities = {
 		level_cost: 8,
 		level_cost_spell: 2,
 	},
+	leech:{
+		description: 	'When this deals damage to a non-undead enemy creature, this gains {LEVEL} health.',
+		proc: 			'dealt_damage',
+		subtypes: 		['physical'],
+		origin_type:    'creature',
+		origin_does_not_have_ability: ['undead'],
+		targets:{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	1,
+				position: 		'self',
+				min_hp: 		1,
+				side: 			'any',
+			},
+		},
+		effects:{
+			0:{
+				self_projectile:	'drain',
+				type: 			'increase_health',
+				subtypes: 		['vampiric','leech','bolster'],
+				amount: 		'ability_level',
+				//amount: 		'latest_result',
+				//max_amount: 	'ability_level',
+			}
+		},
+		base_cost:{
+			base_cost_id: 'bolster',
+			base_cost_factor: 0,
+			base_hit_cost_factor: 0.75,
+		}
+	},
 	leech_hero:{
 		description: 	'When this deals damage to the enemy hero, this heals your hero by the damage dealt.',
 		proc: 			'dealt_damage_to_hero',
@@ -16765,12 +16796,13 @@ var all_abilities = {
 		},
 	},
 	stun:{
-		description: 	'Stuns {LEVEL} random enemy unit(s).',
+		description: 	'Has a {LEVEL}0% chance to stun 1 random enemy.',
 		cannot_proc_while_stunned: true,
-		proc_amount: 	'ability_level',
+		proc_chance: 	10,
+		proc_factor: 	'ability_level',
 		targets:	{
 			0:{
-				target: 		'unit',
+				target: 		'unit_or_hero',
 				target_amount: 	1,
 				position: 		'random',
 				has_effect: 	{effect_name: 'stunned', amount: 0, limit: 'max'},
@@ -16789,8 +16821,8 @@ var all_abilities = {
 		animation: 			'combat_zoom',
 		base_cost:{
 			base_cost_id: 	'stun',
-			base_cost_factor: 1,
-			base_cost_spell_factor: 0.25,
+			base_cost_factor: 0.1,
+			base_cost_spell_factor: 0.025,
 		},
 	},
 	stun_construct:{
