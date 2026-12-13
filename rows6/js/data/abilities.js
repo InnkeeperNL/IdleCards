@@ -1059,6 +1059,7 @@ var all_abilities = {
 		base_cost:{
 			base_cost_id: 'bolster',
 			base_cost_factor: 		0.75,
+			base_cost_structure_factor: 0.5,
 			base_cost_hero_factor: 	1,
 			base_cost_spell_factor: 0.2,
 		},
@@ -16129,13 +16130,40 @@ var all_abilities = {
 		average_hits: 		'ability_level',
 	},
 	spellpower:{
+		description: 	'When any spell is cast, this has a {LEVEL}0% chance to gain 1 power.',
+		proc: 			'any_spell_card_played',
+		proc_chance: 	10,
+		proc_factor: 	'ability_level',
+		cannot_proc_while_stunned: true,
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	1,
+				position: 		'self',
+				min_hp: 		1,
+				min_power: 		0,
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'power',
+				type: 			'increase_power',
+				subtypes: 		['empower_any','empower_self'],
+				amount: 		1,
+			},
+		},
+		base_cost:{
+			base_cost_id: 'empower',
+			base_cost_factor: 1/10,
+		},
+	},
+	spellpower_hv:{
+		name: 			'spellpower',
 		description: 	'When any spell is cast, this gains {LEVEL} temporary power.',
 		proc: 			'any_spell_card_played',
-		proc_amount: 	1,
 		cannot_proc_while_stunned: true,
-		not_ability_subtypes:['empower_any','empower_ally'],
 		scales: 		true,
-		hero_tactics: 	['type_spell','draw_cards_ability','restore_hero_ability','echo_ability','melee_ability','move_ally_to_deck_ability'],
 		targets:	{
 			0:{
 				target: 		'unit_or_hero',
@@ -16154,7 +16182,10 @@ var all_abilities = {
 				amount: 		'ability_level',
 			},
 		},
-		level_cost: 		2,
+		base_cost:{
+			base_cost_id: 'empower',
+			base_cost_factor: 1/2,
+		},
 	},
 	spellrush:{
 		description: 	'After any spell card is played, this reduces the time left of a random card in your hand {LEVEL} time(s).',
