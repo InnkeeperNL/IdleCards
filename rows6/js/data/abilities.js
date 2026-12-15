@@ -4217,6 +4217,37 @@ var all_abilities = {
 			base_cost_hero_factor: 1.5,
 		}
 	},
+	cursed_spells:{
+		hide_amount: true,
+		description: 	'Applies {LEVEL} curse to the enemy unit or hero with the lowest curse when any spell is cast.',
+		proc: 			'any_spell_card_played',
+		cannot_proc_while_stunned: true,
+		scales: 		true,
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	1,
+				position: 		'random',
+				min_hp: 		1,
+				side: 			'enemy',
+				lowest_effects: ['cursed'],
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'curse',
+				type: 			'apply_curse',
+				subtypes: 		['magical','curse'],
+				amount: 		'ability_level',
+				increase_timeout: 500,
+			}
+		},
+		animation: 		'combat_zoom',
+		base_cost:{
+			base_cost_id: 'curse',
+			base_cost_factor: 1,
+		}
+	},
 	cursed_stuns:{
 		hide_amount: true,
 		description: 	'When an enemy becomes stunned, this applies {LEVEL} curse to it. {CURSE}',
@@ -10392,7 +10423,6 @@ var all_abilities = {
 		base_cost:{
 			base_cost_id: 'healing',
 			base_cost_factor: 1,
-			base_cost_artifact_factor: 0.5,
 			base_cost_structure_factor: 0.5,
 			base_cost_spell_factor: 0.25,
 		},
@@ -16090,8 +16120,7 @@ var all_abilities = {
 		animation: 			'combat_zoom',
 		base_cost:{
 			base_cost_id: 		'arcane_bolt',
-			base_cost_factor: 	0.5,
-			base_cost_hero_factor: 1,
+			base_cost_factor: 	1,
 		},
 		average_hits: 		'ability_level',
 	},
@@ -16124,8 +16153,7 @@ var all_abilities = {
 		animation: 			'combat_zoom',
 		base_cost:{
 			base_cost_id: 		'arcane_bolt',
-			base_cost_factor: 	0.5,
-			base_cost_hero_factor: 1,
+			base_cost_factor: 	1,
 		},
 		average_hits: 		'ability_level',
 	},
