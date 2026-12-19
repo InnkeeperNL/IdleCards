@@ -12844,6 +12844,7 @@ var all_abilities = {
 		base_cost:{
 			base_cost_id: 'poison',
 			base_cost_factor: 1,
+			base_cost_hero_factor: 1.1,
 			base_cost_artifact_factor: 2,
 		},
 		level_cost_cum: true,
@@ -12983,6 +12984,37 @@ var all_abilities = {
 			base_cost_id: 'poison',
 			base_cost_factor: 1,
 			base_cost_structure_factor: 0.75,
+		},
+		level_cost_cum: true,
+	},
+	poisonous_entry:{
+		description: 	'When played, this applies {LEVEL} poison to all enemy creatures. {POISON}',
+		scales: 		true,
+		do_not_pause_between: 	true,
+		proc: 			'on_play',
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	6,
+				position: 		'random',
+				not_types: 		['object','structure'],
+				min_hp: 		1,
+				side: 			'enemy'
+			},
+		},
+		effects:{
+			0:{
+				type: 			'apply_poison',
+				projectile: 	'poison',
+				subtypes: 		['poison'],
+				amount: 		'ability_level'
+			}
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 'poison',
+			base_cost_factor: 3/4,
+			base_cost_spell_factor: 0.75/4,
 		},
 		level_cost_cum: true,
 	},
@@ -18576,6 +18608,41 @@ var all_abilities = {
 		},
 		level_cost_cum: true,
 	},
+	venomous_allies:{
+		hide_amount: true,
+		description: 	'When ay other ally deals damage to an enemy non-undead creature, this has a {LEVEL}0% chance to apply 1 poison to that enemy.{POISON}',
+		proc: 			'enemy_damaged_by_ally',
+		proc_chance: 	10,
+		proc_factor: 	'ability_level',
+		ability_subtypes: ['dealt_damage_proc'],
+		cannot_proc_while_stunned: true,
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	1,
+				position: 		'random',
+				not_self: 		true,
+				not_types: 		['object','structure'],
+				origin_unit: 	true,
+				side: 			'enemy'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'poison',
+				type: 			'apply_poison',
+				subtypes: 		['poison','ally_hero_deals_damage'],
+				amount: 		1
+			}
+		},
+		animation: 		'combat_zoom',
+		base_cost:{
+			base_cost_id: 'poison',
+			base_cost_factor: 2/10,
+			base_cost_hero_factor: 4/10,
+			base_cost_artifact_factor: 4/10,
+		},
+	},
 	venomous_hero:{
 		hide_amount: true,
 		description: 	'When your hero deals damage to an enemy, this has a {LEVEL}0% chance to apply 1 poison to that enemy.{POISON}',
@@ -18596,6 +18663,7 @@ var all_abilities = {
 		},
 		effects:{
 			0:{
+				projectile: 	'poison',
 				type: 			'apply_poison',
 				subtypes: 		['poison','ally_hero_deals_damage'],
 				amount: 		1

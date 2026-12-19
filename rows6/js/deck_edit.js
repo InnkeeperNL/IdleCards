@@ -375,7 +375,7 @@ function show_current_deck_2(){
 				var parsed_card = parse_card(card_id, undefined);
 				var card_filtered = false;
 				if(gamedata['owned_cards'][card_id] == undefined){card_filtered = true;}
-				$('#content_deck_edit .current_deck').append('<div onclick="show_card_details(\'' + card_id + '\')" class="filtered_' + card_filtered + '">' + parsed_card + '</div>');
+				$('#content_deck_edit .current_deck').append('<div onclick="show_card_details(\'' + card_id + '\',undefined,undefined,\'set_hero\')" class="filtered_' + card_filtered + '">' + parsed_card + '</div>');
 			
 		}
 	});
@@ -437,33 +437,35 @@ function parse_card(card_id, show_owned, hero_version, alt_name){
 					var current_ability = all_abilities[ability_key];
 					all_parsed_abilities += '<span style="color:' + current_ability['name_color'] + '">';
 					all_parsed_abilities +=		current_ability['name'];
-					/*if(current_ability['show_amount'] == true)*/
-					/*if(temp_amount > 1 || current_ability['show_amount_adjustment'] != undefined || amount['level_2'] != undefined)	
+					if(current_ability['hide_amount'] != undefined && current_ability['hide_amount'] == false)
+					{
+						if(temp_amount > 1 || current_ability['show_amount_adjustment'] != undefined || amount['level_2'] != undefined)	
+							{
+								if(current_ability['show_amount_adjustment'] != undefined)
+								{
+									temp_amount += current_ability['show_amount_adjustment'];
+								}
+								all_parsed_abilities +=		' ' + temp_amount;
+								if(current_ability['post_name'] != undefined)
+								{
+									all_parsed_abilities +=		current_ability['post_name'];
+								}
+							}
+						if(amount['level_2'] != undefined && amount['level_2'] > 1)
 						{
-							if(current_ability['show_amount_adjustment'] != undefined)
-							{
-								temp_amount += current_ability['show_amount_adjustment'];
-							}
-							all_parsed_abilities +=		' ' + temp_amount;
-							if(current_ability['post_name'] != undefined)
-							{
-								all_parsed_abilities +=		current_ability['post_name'];
-							}
+							all_parsed_abilities +=		'/' + amount['level_2'];
 						}
-					if(amount['level_2'] != undefined && amount['level_2'] > 1)
-					{
-						all_parsed_abilities +=		'/' + amount['level_2'];
+						if(starting_delay > 0 && amount['delay'] == undefined)
+						{
+							all_parsed_abilities +=		' (' + starting_delay + ')';
+						}
+						if(amount['delay'] != undefined && amount['delay'] > 0)
+						{
+							all_parsed_abilities +=		' (' + (amount['delay'] -0) + ')';
+						}
+						
+						all_parsed_abilities += '</span>';
 					}
-					if(starting_delay > 0 && amount['delay'] == undefined)
-					{
-						all_parsed_abilities +=		' (' + starting_delay + ')';
-					}
-					if(amount['delay'] != undefined && amount['delay'] > 0)
-					{
-						all_parsed_abilities +=		' (' + (amount['delay'] -0) + ')';
-					}*/
-					
-					//all_parsed_abilities += '</span>';
 				}
 			}
 		});
@@ -1192,7 +1194,7 @@ function show_card_details(card_id, hero_version, amount, added_button, combat_v
 			parsed_card_details += 		'<div class="add_card_to_deck_from_details_button" onclick="remove_card_from_deck(\'' + card_id + '\', true)">REMOVE FROM DECK</div>';
 		}
 
-		if(added_button != undefined && added_button == 'set_hero')
+		if(added_button != undefined && added_button == 'set_hero' && gamedata['decks'][gamedata['current_deck']]['hero'] != card_id)
 		{
 			parsed_card_details += 		'<div class="add_card_to_deck_from_details_button" onclick="set_hero(\'' + card_id + '\', true)">SET AS HERO</div>';
 		}

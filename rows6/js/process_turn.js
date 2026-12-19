@@ -4337,10 +4337,18 @@ function receive_damage(target_id, origin_id, calculated_amount,subtypes){
     		{
     			check_ability_procs(temp_target_side, 'hero_damaged', origin_id, subtypes);
     		}
-    		if((origin_id == 1 || origin_id == 2) && temp_target_side != battle_info.combat_units[origin_id]['side'])
+    		if(battle_info.combat_units[origin_id] != undefined && battle_info.combat_units[origin_id]['side'] != undefined)
     		{
-    			check_ability_procs(temp_target_side, 'damaged_by_hero', target_id, subtypes, undefined, false);
-    		}
+	    		if((origin_id == 1 || origin_id == 2) && temp_target_side != battle_info.combat_units[origin_id]['side'])
+	    		{
+	    			check_ability_procs(temp_target_side, 'damaged_by_hero', target_id, subtypes, undefined, false);
+	    		}
+	    		if(temp_target_side != battle_info.combat_units[origin_id]['side'])
+	    		{
+	    			check_ability_procs(temp_target_side, 'damaged_by_ally', target_id, subtypes, undefined, false);
+	    			check_ability_procs(battle_info.combat_units[origin_id]['side'], 'damaged_by_enemy', origin_id, subtypes, undefined, false);
+	    		}
+	    	}
 
     		check_ability_procs(temp_target_side, 'takes_damage', target_id, subtypes);
     		check_ability_procs(temp_origin_side, 'has_dealt_damage', origin_id, subtypes);
