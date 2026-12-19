@@ -4870,7 +4870,7 @@ var all_available_cards = {
 	},
 	plagued_swamp:{
 		name: 				'plagued swamp',
-		type: 				'creature',
+		type: 				'structure',
 		subtypes: 			['wall'],
 		color: 				['colorless'],
 		theme: 				[],
