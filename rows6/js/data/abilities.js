@@ -196,14 +196,13 @@ var all_abilities = {
 		},
 	},
 	air_blast:{
-		description: 	'Deals {LEVEL} physical damage to all enemy units. Deals double damage to flying units.',
+		description: 	'Deals {LEVEL} physical damage to all enemies. Deals double damage to flying units.',
 		cannot_proc_while_stunned: true,
-		proc_amount: 	1,
 		scales: 		true,
 		targets:	{
 			0:{
-				target: 		'unit',
-				target_amount: 	5,
+				target: 		'unit_or_hero',
+				target_amount: 	6,
 				position: 		'random',
 				min_hp: 		1,
 				side: 			'enemy'
@@ -1762,6 +1761,36 @@ var all_abilities = {
 			base_cost_factor: 	0.25,
 		},
 	},
+	bring_insect:{
+		description: 	'When played, this summons up to {LEVEL} insect type unit(s).',
+		proc: 			'on_play',
+		cannot_proc_while_stunned: true,
+		max_ally_units: 4,
+		reduce_skill_after_use:'bring_insect',
+		proc_amount: 'ability_level',
+		targets:	{
+			0:{
+				target: 		'hero',
+				target_amount: 	1,
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				type: 		'summon_unit',
+				subtypes: 	['summon_ally','summon_creature'],
+				card_id: 	'random',
+				card_type: 	'any',
+				card_subtype: 'insect',
+				amount: 	1
+			}
+		},
+		animation: 	'combat_zoom',
+		base_cost:{
+			base_cost_id: 		'summon',
+			base_cost_factor: 	0.25,
+		},
+	},
 	bring_spell:{
 		hide_amount: 	true,
 		description: 	'When played, adds {LEVEL} random spell card(s) to your hand. If your hand is full, it will add them to your deck instead.',
@@ -3000,6 +3029,36 @@ var all_abilities = {
 			base_cost_factor: 0.5,
 		},
 	},
+	cleansing_entry:{
+		description: 	'When played, this removes {LEVEL} negative effect(s) from a random ally.',
+		cannot_proc_while_stunned: true,
+		proc: 			'on_play',
+		proc_amount: 	'ability_level',
+		scales: 		true,
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	1,
+				position: 		'random',
+				has_negative_effect: true,
+				min_hp: 		1,
+				side: 			'ally',
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'cleanse',
+				type: 			'reduce_negative_effects',
+				subtypes: 		['cleansing','cleanse_ally'],
+				amount: 		1,
+			}
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 'cleanse',
+			base_cost_factor: 0.25,
+		},
+	},
 	cleanse_hero:{
 		description: 	'Removes {LEVEL} negative effect(s) from your hero.',
 		cannot_proc_while_stunned: true,
@@ -3029,6 +3088,38 @@ var all_abilities = {
 			base_cost_id: 'cleanse',
 			base_cost_factor: 0.75,
 			base_cost_spell_factor: 0.2,
+		},
+	},
+	cleansing_kills:{
+		description: 	'When an ally destroys an enemy, this removes {LEVEL} negative effect(s) from a random ally.',
+		proc: 			'ally_kill_enemy',
+		cannot_proc_while_stunned: true,
+		//do_not_pause_between: true,
+		proc_amount: 	'ability_level',
+		scales: 		true,
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	1,
+				position: 		'random',
+				has_negative_effect: true,
+				min_hp: 		1,
+				side: 			'ally',
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'cleanse',
+				type: 			'reduce_negative_effects',
+				subtypes: 		['cleansing','cleanse_ally'],
+				amount: 		1,
+			}
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 'cleanse',
+			base_cost_factor: 1,
+			base_cost_spell_factor: 0.25,
 		},
 	},
 	cleansing_spells:{
@@ -5814,6 +5905,41 @@ var all_abilities = {
 				type: 				'draw_card',
 				subtypes: 			['draw_cards','deck_control'],
 				amount: 			1
+			}
+		},
+		animation: 		'combat_zoom',
+		base_cost:{
+			base_cost_id: 'draw',
+			base_cost_factor: 1,
+		},
+		ability_level_cost_factors:{
+			homebound: 		1.5,
+		},
+	},
+	draw_creature:{
+		description: 	'Draws a total of {LEVEL} creature card(s).',
+		cannot_proc_while_stunned: true,
+		proc_amount: 	'ability_level',
+		remove_skill: 	'draw_creature',
+		min_cards_in_deck: 	1,
+		max_hand_cards: 	9,
+		targets:	{
+			0:{
+				target: 		'card',
+				target_amount: 	1,
+				status: 		'deck',
+				types: 			['creature'],
+				side: 			'ally',
+			},
+		},
+		effects:{
+			0:{
+				projectile: 		'book',
+				projectile_target: 	'true_deck',
+				type: 				'set_status',
+				subtypes: 			['draw_cards','deck_control'],
+				new_status: 		'hand',
+				side: 				'ally',
 			}
 		},
 		animation: 		'combat_zoom',
@@ -11865,7 +11991,7 @@ var all_abilities = {
 		name: 		'enemy hand cards:',
 		post_name: 	'+',
 		description: 	'This card will not be played if there\'s less then {LEVEL} cards in the enemy\'s hand.',
-		proc: 			'on_play',
+		proc: 			'none',
 		remove_skill: 	'min_enemy_hand_cards',
 		show_amount_adjustment: 0,
 		level_cost: 	-0.05,
@@ -11877,7 +12003,7 @@ var all_abilities = {
 		name: 		'hand cards:',
 		post_name: 	'-',
 		description: 	'This card will not be played if there\'s more then {LEVEL} cards in your hand.',
-		proc: 			'on_play',
+		proc: 			'none',
 		remove_skill: 	'max_hand_cards',
 		show_amount_adjustment: 0,
 		level_cost: 	0,
@@ -11887,7 +12013,7 @@ var all_abilities = {
 		name: 		'allies:',
 		post_name: 	'-',
 		description: 	'This card will not be played if there\'s more than {LEVEL} ally unit(s) in play.',
-		proc: 			'on_play',
+		proc: 			'none',
 		remove_skill: 	'maximum_allies',
 		show_amount_adjustment: 0,
 		level_cost: 	0.25,
@@ -11900,7 +12026,7 @@ var all_abilities = {
 		name: 		'enemies:',
 		post_name: 	'-',
 		description: 	'This card will not be played if there\'s more than {LEVEL} enemy unit(s) in play.',
-		proc: 			'on_play',
+		proc: 			'none',
 		remove_skill: 	'maximum_enemies',
 		show_amount_adjustment: 0,
 		level_cost: 	0.25,
@@ -11912,7 +12038,7 @@ var all_abilities = {
 		name: 			'allies:',
 		post_name: 		'+',
 		description: 	'This card will not be played if there\'s less than {LEVEL} ally unit(s) in play.',
-		proc: 			'on_play',
+		proc: 			'none',
 		remove_skill: 	'minimum_allies',
 		show_amount_adjustment: 0,
 		level_cost: 	0.25,
@@ -11923,7 +12049,7 @@ var all_abilities = {
 		name: 			'ally creatures:',
 		post_name: 		'+',
 		description: 	'This card will not be played if there\'s less than {LEVEL} ally creature unit(s) in play.',
-		proc: 			'on_play',
+		proc: 			'none',
 		remove_skill: 	'minimum_ally_creatures',
 		show_amount_adjustment: 0,
 		level_cost: 	0.25,
@@ -11934,7 +12060,7 @@ var all_abilities = {
 		name: 			'dead ally creatures:',
 		post_name: 		'+',
 		description: 	'This card will not be played if there\'s less then {LEVEL} ally creatures in your grave.',
-		proc: 			'on_play',
+		proc: 			'none',
 		remove_skill: 	'minimum_dead_ally_creatures',
 		show_amount_adjustment: 0,
 		level_cost: 	0.25,
@@ -11946,7 +12072,7 @@ var all_abilities = {
 		post_name: 		'+',
 		ability_subtypes: 		['min_enemies'],
 		description: 	'This card will not be played if there\'s less than {LEVEL} enemy unit(s) in play.',
-		proc: 			'on_play',
+		proc: 			'none',
 		remove_skill: 	'minimum_enemies',
 		show_amount_adjustment: 0,
 		level_cost: 	0.25,
@@ -11958,7 +12084,7 @@ var all_abilities = {
 		post_name: 		'+',
 		name_color: 	'rgba(255,255,255,0.9)',
 		description: 	'This card will not be played if there\'s less than {LEVEL} enemy creature unit(s) in play.',
-		proc: 			'on_play',
+		proc: 			'none',
 		remove_skill: 	'minimum_enemy_creatures',
 		show_amount_adjustment: 0,
 		level_cost: 	0.25,
@@ -11970,7 +12096,7 @@ var all_abilities = {
 		post_name: 		'+',
 		name_color: 	'rgba(255,255,255,0.9)',
 		description: 	'This card will not be played if there\'s less than {LEVEL} card(s) in your hand.',
-		proc: 			'on_play',
+		proc: 			'none',
 		remove_skill: 	'min_hand_cards',
 		show_amount_adjustment: 0,
 		level_cost: 	0,
@@ -13518,7 +13644,7 @@ var all_abilities = {
 			0:{
 				projectile: 'death',
 				type: 		'destroy',
-				subtypes: 	['reap'],
+				subtypes: 	['reap','destroy'],
 				amount: 	1,
 			}
 		},
@@ -13548,7 +13674,7 @@ var all_abilities = {
 			0:{
 				projectile: 'death',
 				type: 		'destroy',
-				subtypes: 	['reap'],
+				subtypes: 	['reap','destroy'],
 				amount: 	1,
 			}
 		},
@@ -13579,7 +13705,7 @@ var all_abilities = {
 			0:{
 				projectile: 'death',
 				type: 		'destroy',
-				subtypes: 	['reap','sacrifice_ally'],
+				subtypes: 	['reap','sacrifice_ally','destroy'],
 				amount: 	1,
 			}
 		},
@@ -13609,7 +13735,7 @@ var all_abilities = {
 			0:{
 				projectile: 'death',
 				type: 		'set_max_hp',
-				subtypes: 	['reap'],
+				subtypes: 	['reap','destroy'],
 				amount: 	0,
 			}
 		},
@@ -17367,8 +17493,8 @@ var all_abilities = {
 		level_cost_spell: 	6,
 	},
 	summon_insect:{
-		description: 	'Summons up to {LEVEL} insect type unit(s).',
-		proc: 			'basic',
+		description: 	'When played, this summons up to {LEVEL} insect type unit(s).',
+		proc: 			'on_play',
 		cannot_proc_while_stunned: true,
 		max_ally_units: 4,
 		reduce_skill_after_use:'summon_insect',
@@ -17900,6 +18026,9 @@ var all_abilities = {
 			base_cost_id: 	'strike',
 			base_cost_factor: 0.5,
 			base_cost_hero_factor: 1,
+		},
+		ability_level_cost_factors:{
+			charge: 		2,
 		},
 		//cost_factor: 	'power',
 		//average_hits: 	'ability_level',
