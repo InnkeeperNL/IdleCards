@@ -5302,6 +5302,7 @@ var all_abilities = {
 				projectile: 		'book',
 				projectile_target: 	'true_deck',
 				type: 		'add_card_to_deck',
+				subtypes: 	['add_creature_card_to_grave'],
 				card_id: 	'random',
 				card_type: 	'creature',
 				card_status: 	'grave',
@@ -13613,6 +13614,57 @@ var all_abilities = {
 		//level_cost_spell: 	2.5,
 		level_cost_hero: 	3.5,
 	},
+	raise_skeletons:{
+		ability_subtypes: ['summon_ally','summon_creature'],
+		description: 	'Has a {LEVEL}0% chance to remove 2 creature cards in your grave from the game to summon a basic skeleton.',
+		proc: 			'basic',
+		proc_chance: 	10,
+		proc_factor: 	'ability_level',
+		cannot_proc_while_stunned: true,
+		max_ally_units: 4,
+		min_ally_creature_cards_in_grave: 2,
+		targets:	{
+			0:{
+				target: 	'card',
+				target_amount: 2,
+				status: 	'grave',
+				types: 		['creature'],
+				side: 		'ally',
+			},
+		},
+		effects:{
+			0:{
+				projectile: 		'resurrect',
+				projectile_target: 	'true_deck',
+				type: 				'remove_card',
+				side: 				'ally',
+			},
+		},
+		on_success:{
+			targets:{
+				0:{
+					target: 		'hero',
+					target_amount: 	1,
+					side: 			'ally'
+				},
+			},
+			effects:{
+				0:{
+					pause_before: -1000,
+					type: 		'summon_unit',
+					subtypes: 	['summon_ally','summon_creature'],
+					card_id: 	'skeleton',
+					amount: 	1
+				},
+			},
+		},
+		
+		animation: 	'combat_zoom',
+		base_cost:{
+			base_cost_id: 'summon',
+			base_cost_factor: 0.5/10,
+		},
+	},
 	rat_power:{
 		description: 	'Gains {LEVEL} temporary power for each ally rat.',
 		cannot_proc_while_stunned: true,
@@ -17770,6 +17822,33 @@ var all_abilities = {
 		animation: 	'combat_zoom',
 		level_cost: 		16,
 		level_cost_spell: 	4,
+	},
+	summon_skeletons:{
+		description: 	'Has a {LEVEL}0% chance to summon a basic skeleton.',
+		proc_chance: 	10,
+		proc_factor: 	'ability_level',
+		cannot_proc_while_stunned: true,
+		max_ally_units: 4,
+		targets:	{
+			0:{
+				target: 		'hero',
+				target_amount: 	1,
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				type: 		'summon_unit',
+				subtypes: 	['summon_ally','summon_creature'],
+				card_id: 	'skeleton',
+				amount: 	1
+			}
+		},
+		animation: 	'combat_zoom',
+		base_cost:{
+			base_cost_id: 			'summon',
+			base_cost_factor: 		1/10,
+		},
 	},
 	summon_skeleton_on_act:{
 		name: 			'summon skeleton',
