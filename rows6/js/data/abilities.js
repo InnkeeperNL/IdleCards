@@ -1537,6 +1537,37 @@ var all_abilities = {
 		level_cost_hero: 	2,
 		level_cost_spell: 	3
 	},
+	bring_automaton:{
+		description: 	'When played, this adds {LEVEL} random automaton card(s) to your hand. If your hand is full, it will add it to your deck instead.',
+		proc: 			'on_play',
+		cannot_proc_while_stunned: true,
+		proc_amount: 'ability_level',
+		targets:	{
+			0:{
+				target: 		'hero',
+				target_amount: 	1,
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 		'book',
+				projectile_target: 	'true_deck',
+				type: 		'add_card_to_deck',
+				subtypes: 	['summon_ally','summon_automaton','summon_structure','add_structure_card_to_deck'],
+				card_id: 	'random',
+				card_subtype: 	'automaton',
+				card_status: 	'hand',
+				amount: 	1
+			}
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 		'summon',
+			base_cost_factor: 	0.5,
+			base_cost_hero_factor: 0.5,
+		},
+	},
 	bring_cat:{
 		description: 	'Summons a cat unit. Can be used {LEVEL} time(s).',
 		proc: 			'basic',
@@ -3956,6 +3987,36 @@ var all_abilities = {
 		animation: 		'combat_zoom',
 		level_cost: 		8,
 		level_cost_artifact: 	2,
+	},
+	craft_automaton:{
+		description: 	'Has a {LEVEL}0% chance to add a random automaton card to your hand. If your hand is full, it will add it to your deck instead.',
+		proc_chance: 	10,
+		proc_factor: 	'ability_level',
+		cannot_proc_while_stunned: true,
+		targets:	{
+			0:{
+				target: 		'hero',
+				target_amount: 	1,
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 		'book',
+				projectile_target: 	'true_deck',
+				type: 		'add_card_to_deck',
+				subtypes: 	['summon_ally','summon_automaton','summon_structure','add_structure_card_to_deck'],
+				card_id: 	'random',
+				card_subtype: 	'automaton',
+				card_status: 	'hand',
+				amount: 	1
+			}
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 		'summon',
+			base_cost_factor: 	1/10,
+		},
 	},
 	curse:{
 		hide_amount: true,
