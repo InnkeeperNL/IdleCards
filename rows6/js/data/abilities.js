@@ -7307,7 +7307,7 @@ var all_abilities = {
 		base_cost:{
 			base_cost_id: 'empower',
 			base_cost_factor: 0.5,
-			base_cost_hero_factor: 0.4,
+			//base_cost_hero_factor: 0.4,
 		},
 	},
 	enemy_draws_cards:{
@@ -13081,7 +13081,7 @@ var all_abilities = {
 		level_cost_cum: true,
 	},
 	poisonous_hero:{
-		description: 	'When an enemy deals melee damage to your hero, this applies {LEVEL} poison to that enemy.{POISON}',
+		description: 	'When a non-undead enemy creature deals melee damage to your hero, this applies {LEVEL} poison to that enemy.{POISON}',
 		proc: 			'ally_hero_damaged',
 		subtypes: 		['melee'],
 		ability_subtypes: ['receive_damage_proc'],
@@ -13723,7 +13723,7 @@ var all_abilities = {
 		animation: 	'combat_zoom',
 		base_cost:{
 			base_cost_id: 'summon',
-			base_cost_factor: 0.5/10,
+			base_cost_factor: 0.25/10,
 		},
 	},
 	rat_power:{
@@ -18750,7 +18750,7 @@ var all_abilities = {
 	},
 	venomous_allies:{
 		hide_amount: true,
-		description: 	'When ay other ally deals damage to an enemy non-undead creature, this has a {LEVEL}0% chance to apply 1 poison to that enemy.{POISON}',
+		description: 	'When an ally deals damage to an enemy non-undead creature, this has a {LEVEL}0% chance to apply 1 poison to that enemy.{POISON}',
 		proc: 			'enemy_damaged_by_ally',
 		proc_chance: 	10,
 		proc_factor: 	'ability_level',
@@ -18778,9 +18778,9 @@ var all_abilities = {
 		animation: 		'combat_zoom',
 		base_cost:{
 			base_cost_id: 'poison',
-			base_cost_factor: 2/10,
-			base_cost_hero_factor: 4/10,
-			base_cost_artifact_factor: 4/10,
+			base_cost_factor: 3.3/10,
+			base_cost_hero_factor: 4.4/10,
+			base_cost_artifact_factor: 4.4/10,
 		},
 	},
 	venomous_hero:{

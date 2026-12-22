@@ -51,7 +51,7 @@ function start_next_turn(){
 				{
 					receive_damage(combat_unit_id, undefined, (Math.floor(total_turn_counter / 5) - 15), [/*'ignores_armor','ignore_shields'*/]);
 					check_unit_alive(combat_unit_id);
-					//total_timeout -= 500 * battle_speed;
+					total_timeout -= 250 * battle_speed;
 				}
 			});
 		};
