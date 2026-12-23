@@ -6616,7 +6616,7 @@ var all_abilities = {
 		level_cost_hero: 	8,
 	},
 	empower_opposed:{
-		description: 	'A random ally creature that has power and an opposing unit gains {LEVEL} temporary power. Cannot affect heroes or itself.',
+		description: 	'A random ally creature that has power and an opposing unit gains {LEVEL} temporary power. Cannot affect your hero.',
 		cannot_proc_while_stunned: true,
 		scales: 		true,
 		targets:	{
@@ -6625,7 +6625,7 @@ var all_abilities = {
 				target_amount: 	1,
 				position: 		'random',
 				not_types: 		['object','structure'],
-				not_self: 		true,
+				//not_self: 		true,
 				has_opposing: 	true,
 				min_hp: 		1,
 				min_power: 		0,
@@ -6641,10 +6641,11 @@ var all_abilities = {
 			},
 		},
 		animation: 			'combat_zoom',
-		level_cost: 		1,
-		level_cost_structure: 0.75,
-		level_cost_spell: 	0.25,
-		level_cost_hero: 	1.5,
+		base_cost:{
+			base_cost_id: 'empower',
+			base_cost_factor: 0.25,
+			base_cost_spell_factor: 0.25/4,
+		},
 	},
 	empower_rat:{
 		description: 	'A random ally rat creature that has power gains {LEVEL} power. Cannot affect heroes or itself.',
@@ -7888,7 +7889,7 @@ var all_abilities = {
 		base_cost:{
 			base_cost_id: 'healing',
 			base_cost_factor: 0.2,
-			base_cost_hero_factor: 0.4,
+			base_cost_hero_factor: 0.5,
 		},
 	},
 	final_bolster_creature:{
@@ -15025,7 +15026,7 @@ var all_abilities = {
 		animation: 			'combat_zoom',
 		base_cost:{
 			base_cost_id: 	'resurrect',
-			base_cost_factor: 1,
+			base_cost_factor: 0.25,
 			base_cost_hero_factor: 0.1,
 		},
 	},
