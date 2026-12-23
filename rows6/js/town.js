@@ -871,7 +871,7 @@ function show_single_building(){
 					if(offer_info['buysell'] == 'buy'){parsed_expedition+='Offer: ' + nFormatter(offer_info['offer_price'],3) + ' scraps.';}
 					if(offer_info['buysell'] == 'sell'){parsed_expedition+='Price: ' + nFormatter(offer_info['offer_price'],3) + ' scraps.';}
 					var offer_percent = (offer_info['offer_price'] / (all_available_cards[offer_info['card_id']]['value'] * offer_info['card_amount'])) * 100;
-					parsed_expedition+='<br/>(' + nFormatter(offer_percent,0) + '%)';
+					parsed_expedition+='<br/>(<span class="offer_percent" style="color:' + get_percent_color(offer_percent-100, (get_upgrade_factor('merchant_buy', undefined, true) * 100) - 100) + '">' + nFormatter(offer_percent,0) + '%</span>)';
 					var owned_amount = 0;
 
 					if(gamedata['owned_cards'][offer_info['card_id']] != undefined)

@@ -958,6 +958,11 @@ span.done_expeditions
     float: none;
 }
 
+.offer_percent
+{
+    font-weight: bold;
+}
+
 .single_offer .single_new_expedition_description
 {
     margin-bottom: 0px;
