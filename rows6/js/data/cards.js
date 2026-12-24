@@ -3531,7 +3531,7 @@ var all_available_cards = {
 			power: 				2,
 			armor: 				0,
 			health: 			40,
-			abilities: 			{strike: 1, flying: 5, allies_guard: 1},
+			abilities: 			{strike_unit: 1, flying: 5, allies_guard: 1},
 		},
 		quote: '\"It comes alive when enemies draw near.\"',
 	},
