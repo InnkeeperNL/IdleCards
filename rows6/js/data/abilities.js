@@ -12186,7 +12186,7 @@ var all_abilities = {
 			0:{
 				projectile: 	'power',
 				type: 			'increase_power',
-				subtypes: 		['empower_any','empower_ally'],
+				subtypes: 		['empower_any','empower_self'],
 				amount: 		1
 			},
 		},
@@ -13919,6 +13919,36 @@ var all_abilities = {
 		},
 		ability_level_cost_factors:{
 			draw_cards: 		2,
+		},
+	},
+	reclaim_on_act:{
+		name: 			'reclaim',
+		description: 	'Returns {LEVEL} card(s) in your grave to your deck if this has used another ability.',
+		cannot_proc_while_stunned: true,
+		proc_amount: 	'ability_level',
+		has_used_ability: true,
+		targets:	{
+			0:{
+				target: 		'card',
+				target_amount: 	1,
+				status: 		'grave',
+				side: 			'ally',
+			},
+		},
+		effects:{
+			0:{
+				projectile: 		'book',
+				projectile_target: 	'true_deck',
+				type: 				'set_status',
+				subtypes: 			['move_ally_to_deck_from_grave','move_ally_to_deck','deck_control','reclaim'],
+				new_status: 		'deck',
+				side: 				'ally',
+			}
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 		'draw',
+			base_cost_factor: 	2,
 		},
 	},
 	reclaim_artifact:{
@@ -17156,6 +17186,35 @@ var all_abilities = {
 			base_cost_spell_factor: 0.025,
 		},
 	},
+	stun_ally:{
+		description: 	'Has a {LEVEL}0% chance to stun 1 random ally.',
+		cannot_proc_while_stunned: true,
+		proc_chance: 	10,
+		proc_factor: 	'ability_level',
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	1,
+				position: 		'random',
+				has_effect: 	{effect_name: 'stunned', amount: 0, limit: 'max'},
+				min_hp: 		1,
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'stun',
+				type: 			'apply_stun',
+				subtypes: 		['stun'],
+				amount: 		1	
+			}
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 	'stun',
+			base_cost_factor: -0.1,
+		},
+	},
 	stun_construct:{
 		description: 	'Stuns a random enemy artifact or golem for {LEVEL} turn(s).',
 		cannot_proc_while_stunned: true,
@@ -18995,6 +19054,38 @@ var all_abilities = {
 			base_cost_id: 		'weaken',
 			base_cost_factor: 	3,
 			base_cost_spell_factor: 	3/4,
+		},
+	},
+	weakening_aura:{
+		description: 	'Any enemy that deals melee damage to this looses {LEVEL} power temporarily.',
+		proc: 			'receive_damage',
+		subtypes: 		['melee'],
+		scales: 		true,
+		proc_while_dead: true,
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	1,
+				position: 		'random',
+				origin_unit: 	true,
+				min_power: 	1,
+				side: 			'enemy'
+			},
+		},
+		effects:{
+			0:{
+				target_projectile: 	'voodoo',
+				type: 			'grant_temp_power',
+				subtypes: 		['weaken','weaken_enemy'],
+				amount: 		'ability_level',
+				amount_factor: 	-1,
+			},
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 'weaken',
+			base_cost_factor: 0.2,
+			base_cost_hero_factor: 0.75,
 		},
 	},
 	weakening_touch:{

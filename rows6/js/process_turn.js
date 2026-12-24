@@ -2150,7 +2150,7 @@ function count_unopposed_enemy_units(side){
 		{
 			var no_opposing = true;
 			eachoa(battle_info['combat_units'], function(unit_id_2, unit_info_2){
-				if(unit_info['slot'] == unit_info_2['slot'] && unit_info_2['side'] == side)
+				if(unit_info['slot'] == unit_info_2['slot'] && unit_info_2['side'] == side && (unit_info_2['dead'] == undefined || unit_info_2['dead'] == false))
 				{
 					no_opposing = false;
 				}
