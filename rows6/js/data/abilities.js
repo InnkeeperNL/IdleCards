@@ -10651,7 +10651,7 @@ var all_abilities = {
 			base_cost_spell_factor: -0.125,
 		},
 	},
-	healing_evasion:{
+	/*healing_evasion:{
 		description: 	'When this evades an ability, it has a {LEVEL}0% chance to heal itself by 1.',
 		proc: 			'has_avoided',
 		proc_chance: 	10,
@@ -10679,6 +10679,42 @@ var all_abilities = {
 		base_cost:{
 			base_cost_id: 'healing',
 			base_cost_factor: 0.01,
+		},
+		ability_level_cost_factors:{
+			evade: 		1.5,
+			flying: 	1.5,
+			hide: 		4,
+		},
+	},*/
+	healing_evasion:{
+		description: 	'When an ally evades an ability, this has a {LEVEL}0% chance to heal that ally by 1.',
+		proc: 			'ally_has_avoided',
+		proc_chance: 	10,
+		proc_factor: 	'ability_level',
+		cannot_proc_while_stunned: true,
+		targets:	{
+			0:{
+				target: 		'any',
+				target_amount: 	1,
+				position: 		'random',
+				origin_unit: 	true,
+				min_hp: 		1,
+				side: 			'ally',
+				damaged: 		true,
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'healing',
+				type: 			'healing',
+				subtypes: 		['healing','active_healing','heal_ally'],
+				amount: 		1
+			}
+		},
+		//animation: 		'combat_zoom',
+		base_cost:{
+			base_cost_id: 'healing',
+			base_cost_factor: 0.25,
 		},
 		ability_level_cost_factors:{
 			evade: 		1.5,
@@ -15872,6 +15908,72 @@ var all_abilities = {
 			animation: 	'combat_zoom',
 		},
 		level_cost: 	7,
+	},
+	ally_shield_bashes:{
+		description: 	'The ally with the highest shield deals {LEVEL} physical melee damage multiplied by its shield to the opposing unit, or enemy hero if there is no opposing unit.',
+		proc_amount: 	'ability_level',
+		cannot_proc_while_stunned: true,
+		need_power: 	true,
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	1,
+				position: 		'random',
+				min_hp: 		1,
+				min_armor: 		1,
+				highest_armor: 	true,
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'shield',
+				type: 			'random_ability',
+				subtypes: 		['shield_bash'],
+				ability_options: ['shield_bash'],
+				amount: 		'ability_level'
+			}
+		},
+		animation: 		'combat_zoom',
+		base_cost:{
+			base_cost_id: 'strike',
+			base_cost_factor: 1,
+		},
+	},
+	shield_bash:{
+		description: 	'Deals {LEVEL} physical melee damage multiplied by its shield to the opposing unit, or enemy hero if there is no opposing unit.',
+		proc_amount: 	'ability_level',
+		cannot_proc_while_stunned: true,
+		need_armor: 	true,
+		targets:	{
+			0:{
+				target: 		'unit',
+				target_amount: 	1,
+				position: 		'opposing',
+				min_hp: 		1,
+				side: 			'enemy'
+			},
+			1:{
+				target: 		'hero',
+				target_amount: 	1,
+				min_hp: 		1,
+				side: 			'enemy'
+			}
+		},
+		effects:{
+			0:{
+				projectile: 	'strike',
+				type: 			'damage',
+				subtypes: 		['physical','melee'],
+				amount: 		'origin_armor',
+				amount_factor: 	'ability_level',
+			}
+		},
+		animation: 		'attack',
+		base_cost:{
+			base_cost_id: 'strike',
+			base_cost_factor: 1,
+		},
 	},
 	shielding_discards:{
 		description: 	'Applies {LEVEL} shield to a random ally unit or hero when any ally card is discarded.{REGEN}',

@@ -2961,10 +2961,14 @@ function process_effect(target_id, origin_id, effect, level){
 			}
 			if(battle_info.combat_units[target_id] != undefined)
 			{
+				check_ability_procs(battle_info.combat_units[target_id]['side'], 'has_avoided', target_id);
+			}
+			if(battle_info.combat_units[target_id] != undefined)
+			{
 				eachoa(battle_info.combat_units[target_id]['abilities'], function(ability_key, ability_level){
 					if(match_array_values(all_abilities[ability_key]['proc'], 'has_avoided') == true && (all_abilities[ability_key]['subtypes'] == undefined || match_array_values(all_abilities[ability_key]['subtypes'], subtypes) == true) && (all_abilities[ability_key]['not_subtypes'] == undefined || match_array_values(all_abilities[ability_key]['not_subtypes'], subtypes) == false))
 					{
-						process_ability(target_id, all_abilities[ability_key], ability_level, target_id, undefined, 'been_avoided');
+						process_ability(target_id, all_abilities[ability_key], ability_level, target_id, undefined, 'has_avoided');
 					}
 				});
 			}
