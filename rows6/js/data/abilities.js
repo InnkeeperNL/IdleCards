@@ -7280,6 +7280,37 @@ var all_abilities = {
 			base_cost_structure_factor: 2,
 		},
 	},
+	encourage_all:{
+		description: 	'All ally creatures gain {LEVEL} temporary power.',
+		cannot_proc_while_stunned: true,
+		scales: 		true,
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	6,
+				position: 		'random',
+				not_types: 		['object','structure'],
+				min_hp: 		1,
+				min_power: 		0,
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'power',
+				type: 			'grant_temp_power',
+				subtypes: 		['empower_any','empower_ally'],
+				amount: 		'ability_level',
+			},
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 'empower',
+			base_cost_factor: 3*0.5,
+			base_cost_spell_factor: 0.5,
+			//base_cost_hero_factor: 0.4,
+		},
+	},
 	encourage_creature:{
 		description: 	'This grants a random ally creature {LEVEL} temporary power. Cannot target itself.',
 		cannot_proc_while_stunned: true,
@@ -7456,18 +7487,18 @@ var all_abilities = {
 		level_cost_spell: 	1,
 	},
 	explode:{
-		description: 	'When this unit is destroyed, it deals {LEVEL} physical damage to all nearby units.',
+		description: 	'When this unit is destroyed, it deals {LEVEL} physical damage to all nearby enemies.',
 		proc: 			'own_death',
 		scales: 		true,
 		proc_while_dead: true,
 		targets:	{
 			0:{
-				target: 	'unit',
-				target_amount: 5,
+				target: 	'unit_or_hero',
+				target_amount: 3,
 				position: 	'opposing_wide',
 				not_self:   true,
 				min_hp: 	1,
-				side: 		'any'
+				side: 		'enemy'
 			},
 		},
 		effects:{
@@ -7479,8 +7510,11 @@ var all_abilities = {
 			},
 		},
 		animation: 		'combat_zoom',
-		level_cost: 	1,
-		average_hits: 	2,
+		base_cost:{
+			base_cost_id: 		'strike',
+			base_cost_factor: 	2/4,
+		},
+		average_hits: 2,
 	},
 	
 	energised_haste:{
@@ -8085,6 +8119,36 @@ var all_abilities = {
 		},
 		ability_level_cost_factors:{
 			resurrect: 		2,
+		},
+	},
+	final_destroy:{
+		description: 	'When this is destroyed, it destroys {LEVEL} random enemy unit(s).',
+		proc: 			'own_death',
+		cannot_proc_while_stunned: true,
+		proc_amount: 	'ability_level',
+		targets:	{
+			0:{
+				target: 	'unit',
+				target_amount: 1,
+				position: 	'random',
+				side: 		'enemy'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 'death',
+				type: 		'destroy',
+				subtypes: 	['destroy'],
+				amount: 	1,
+			},
+		},
+		animation: 		'combat_zoom',
+		base_cost:{
+			base_cost_id: 'destroy',
+			base_cost_factor: 1,
+		},
+		ability_level_cost_factors:{
+			resurrect: 		4,
 		},
 	},
 	final_discard:{
@@ -9105,6 +9169,43 @@ var all_abilities = {
 		},
 		level_cost_cum: true,
 	},
+	flurry:{
+		description: 	'Deal 1 physical melee damage to a random unit {LEVEL} time(s). Will target the enemy hero if there are no enemy units.',
+		scales: 		true,
+		cannot_proc_while_stunned: true,
+		proc_amount: 	'ability_level',
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	1,
+				position: 		'random',
+				min_hp: 		1,
+				side: 			'enemy'
+			},
+			1:{
+				target: 		'unit_or_hero',
+				target_amount: 	1,
+				position: 		'random',
+				min_hp: 		1,
+				side: 			'enemy'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'strike',
+				type: 			'damage',
+				subtypes: 		['physical','melee'],
+				amount: 		1,
+			}
+		},
+		animation: 		'attack',
+		base_cost:{
+			base_cost_id: 		'strike',
+			base_cost_factor: 	1,
+			base_cost_spell_factor: 0.25,
+		},
+		average_hits: 	'ability_level',
+	},
 	flying:{
 		hide_amount: 	true,
 		description: 	'Gives this unit a {LEVEL}0% chance to avoid any incoming melee effect, unless the effect comes from a unit that also has the flying ability.',
@@ -9888,7 +9989,7 @@ var all_abilities = {
 	grant_explode:{
 		name: 			'grant: explode',
 		ability_subtypes: ['explode','own_death_proc'],
-		description: 	'Grants the explode {LEVEL} ability to a random unit, or increases the level of that ability by {LEVEL}. Cannot target heroes.<br/><i>Explode: When this unit is destroyed, it deals {LEVEL} physical damage to all nearby units.</i>',
+		description: 	'Grants the explode {LEVEL} ability to a random ally unit, or increases the level of that ability by {LEVEL}. Cannot target heroes.<br/><i>Explode: When this unit is destroyed, it deals {LEVEL} physical damage to all nearby enemies.</i>',
 		cannot_proc_while_stunned: true,
 		proc_amount: 	1,
 		scales: 		true,
@@ -9899,7 +10000,7 @@ var all_abilities = {
 				target_amount: 	1,
 				position: 		'random',
 				min_hp: 		1,
-				side: 			'any'
+				side: 			'ally'
 			},
 		},
 		effects:{
@@ -9912,8 +10013,10 @@ var all_abilities = {
 			}
 		},
 		animation: 			'combat_zoom',
-		level_cost: 		1,
-		level_cost_spell: 	0.25,
+		base_cost:{
+			base_cost_id: 		'strike',
+			base_cost_factor: 	2,
+		},
 	},
 	grant_one_turn_cursed_touch:{
 		name: 			'grant one round: cursed touch',
@@ -11520,6 +11623,35 @@ var all_abilities = {
 		animation: 			'combat_zoom',
 		level_cost: 		1,
 		cost_factor: 		'full'
+	},
+	lay_bomb:{
+		description: 	'Summons {LEVEL} bomb(s).',
+		cannot_proc_while_stunned: true,
+		max_ally_units: 4,
+		proc_amount: 'ability_level',
+		targets:	{
+			0:{
+				target: 		'any',
+				target_amount: 	1,
+				position: 		'self',
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				type: 		'summon_unit',
+				subtypes: 	['summon_ally','summon_structure'],
+				card_subtype: 'bomb',
+				amount: 	1
+			}
+		},
+		animation: 	'combat_zoom',
+		base_cost:{
+			base_cost_id: 		'summon',
+			base_cost_factor: 	0.25,
+			base_cost_spell_factor: 0.25/4,
+			base_cost_hero_factor: 0.25,
+		},
 	},
 	lay_egg:{
 		description: 	'Has a 50% chance to summon {LEVEL} chicken egg(s).',
@@ -18842,6 +18974,7 @@ var all_abilities = {
 			base_cost_hero_factor: 4.4/10,
 			base_cost_artifact_factor: 4.4/10,
 		},
+		level_cost_cum: true,
 	},
 	venomous_hero:{
 		hide_amount: true,
