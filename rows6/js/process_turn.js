@@ -1949,7 +1949,7 @@ function process_ability(unit_id, current_ability, level, origin_id, any_effect_
 			};
 		};
 
-		if(/*any_effect_fired == true && */battle_info.combat_units[unit_id] != undefined && temp_power_used != 0)
+		if(/*any_effect_fired == true && */battle_info.combat_units[unit_id] != undefined && temp_power_used != undefined && temp_power_used != 0)
 		{
 			battle_info.combat_units[unit_id]['temp_power'] -= temp_power_used;
 			temp_power_used = 0;
@@ -5871,7 +5871,14 @@ function calculate_effect(effect, target_id, origin_id, level){
 
 	if(calculated_amount == 'latest_result')
 	{
-		calculated_amount = latest_result;
+		if(latest_result == parseInt(latest_result))
+		{
+			calculated_amount = latest_result;
+		}
+		else
+		{
+			calculated_amount = 0;
+		}
 	}
 
 	// *****************************************************************************
