@@ -169,7 +169,7 @@ var turn_phases = {
 
 function end_this_turn(){
 
-	reset_temp_power(active_turn);
+	//reset_temp_power(active_turn);
 	
 	if(active_turn == 1){active_turn = 2;}
 	else{active_turn = 1;}
@@ -1746,6 +1746,14 @@ function process_ability(unit_id, current_ability, level, origin_id, any_effect_
 		}
 		else
 		{
+			var temp_power_used = 0;
+			if(current_ability['uses_power'] != undefined && current_ability['uses_power'] == true && unit_id != undefined && battle_info.combat_units[unit_id] != undefined && battle_info.combat_units[unit_id]['temp_power'] != undefined && battle_info.combat_units[unit_id]['temp_power'] != 0)
+			{
+				if(battle_info.combat_units[unit_id]['temp_power'] != temp_power_used)
+				{
+					temp_power_used = battle_info.combat_units[unit_id]['temp_power'] + 0;
+				}
+			}
 			if(ability_can_fire == true)
 			{
 				if(current_ability['remove_skill_before_use'] != undefined && battle_info['combat_units'][unit_id] != undefined /*&& battle_info['combat_units'][unit_id]['type'] != 'spell'*/)
@@ -1783,15 +1791,7 @@ function process_ability(unit_id, current_ability, level, origin_id, any_effect_
 				
 				var effect_start_timeout = total_timeout + 0;
 				var highest_effect_end = total_timeout + 0;
-				var temp_power_used = 0;
 				var effect_fired = false;
-				if(current_ability['uses_power'] != undefined && current_ability['uses_power'] == true && unit_id != undefined && battle_info.combat_units[unit_id] != undefined && battle_info.combat_units[unit_id]['temp_power'] != undefined && battle_info.combat_units[unit_id]['temp_power'] > 0)
-				{
-					if(battle_info.combat_units[unit_id]['temp_power'] > temp_power_used)
-					{
-						temp_power_used = battle_info.combat_units[unit_id]['temp_power'] + 0;
-					}
-				}
 
 				for (var i = 1; i <= proc_amount; i++) {
 
@@ -1949,7 +1949,7 @@ function process_ability(unit_id, current_ability, level, origin_id, any_effect_
 			};
 		};
 
-		if(any_effect_fired == true && battle_info.combat_units[unit_id] != undefined && temp_power_used > 0)
+		if(/*any_effect_fired == true && */battle_info.combat_units[unit_id] != undefined && temp_power_used != 0)
 		{
 			battle_info.combat_units[unit_id]['temp_power'] -= temp_power_used;
 			temp_power_used = 0;
@@ -4588,8 +4588,8 @@ function grant_temp_power(target_id, origin_id, calculated_amount,subtypes){
 		},total_timeout+ 500);
 		//total_timeout += 500 * battle_speed;
 		check_unit_power(target_id);
-		check_ability_procs(target_unit['side'], target_unit['type'] + '_gains_power', target_id);
-		check_ability_procs(target_unit['side'], 'gains_power', target_id);	
+		/*check_ability_procs(target_unit['side'], target_unit['type'] + '_gains_power', target_id);
+		check_ability_procs(target_unit['side'], 'gains_power', target_id);	*/
 		total_timeout += 500 * battle_speed;
 	}	
 }

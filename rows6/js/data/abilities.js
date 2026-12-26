@@ -1930,8 +1930,7 @@ var all_abilities = {
 		animation: 	'combat_zoom',
 		base_cost:{
 			base_cost_id: 		'summon',
-			base_cost_factor: 	0.5,
-			base_cost_spell_factor: 0.33,
+			base_cost_factor: 	0.25,
 			base_cost_hero_factor: 0.2,
 		},
 	},
@@ -1962,8 +1961,8 @@ var all_abilities = {
 		animation: 	'combat_zoom',
 		base_cost:{
 			base_cost_id: 		'summon',
-			base_cost_factor: 	0.1,
-			base_cost_hero_factor: 0.2,
+			base_cost_factor: 	0.05,
+			base_cost_hero_factor: 0.1,
 		},
 	},
 	burn:{
@@ -11437,6 +11436,7 @@ var all_abilities = {
 		},
 		effects:{
 			0:{
+				projectile: 	'burn',
 				type: 			'apply_burn',
 				subtypes: 		['burn','ally_hero_deals_damage'],
 				amount: 		1
@@ -11533,7 +11533,7 @@ var all_abilities = {
 		},
 	},
 	join_walls:{
-		description: 	'Consumes aanother stone wall to turn into a stone fort.',
+		description: 	'Consumes another stone wall to turn into a stone fort.',
 		cannot_proc_while_stunned: true,
 		targets:	{
 			0:{
@@ -11661,10 +11661,11 @@ var all_abilities = {
 		cost_factor: 		'full'
 	},
 	lay_bomb:{
-		description: 	'Summons {LEVEL} bomb(s).',
+		description: 	'Has a {LEVEL}0% chance to summon a bomb.',
 		cannot_proc_while_stunned: true,
 		max_ally_units: 4,
-		proc_amount: 'ability_level',
+		proc_chance: 10,
+		proc_factor: 'ability_level',
 		targets:	{
 			0:{
 				target: 		'any',
@@ -11677,16 +11678,15 @@ var all_abilities = {
 			0:{
 				type: 		'summon_unit',
 				subtypes: 	['summon_ally','summon_structure'],
-				card_subtype: 'bomb',
+				card_id: 	'bomb',
 				amount: 	1
 			}
 		},
 		animation: 	'combat_zoom',
 		base_cost:{
 			base_cost_id: 		'summon',
-			base_cost_factor: 	0.25,
-			base_cost_spell_factor: 0.25/4,
-			base_cost_hero_factor: 0.25,
+			base_cost_factor: 	0.1,
+			base_cost_spell_factor: 0.1/4,
 		},
 	},
 	lay_egg:{
@@ -15910,7 +15910,7 @@ var all_abilities = {
 		level_cost: 	7,
 	},
 	ally_shield_bashes:{
-		description: 	'The ally with the highest shield deals {LEVEL} physical melee damage multiplied by its shield to the opposing unit, or enemy hero if there is no opposing unit.',
+		description: 	'The ally creature with the highest shield deals {LEVEL} physical melee damage multiplied by its shield to the opposing unit, or enemy hero if there is no opposing unit.',
 		proc_amount: 	'ability_level',
 		cannot_proc_while_stunned: true,
 		need_power: 	true,
@@ -15919,6 +15919,7 @@ var all_abilities = {
 				target: 		'unit_or_hero',
 				target_amount: 	1,
 				position: 		'random',
+				not_types: 		['structure','object'],
 				min_hp: 		1,
 				min_armor: 		1,
 				highest_armor: 	true,
@@ -17814,7 +17815,7 @@ var all_abilities = {
 	},
 	summon_ghost_hv:{
 		name: 			'summon ghost',
-		description: 	'This has a {LEVEL}0% to summons a ghost.',
+		description: 	'This has a {LEVEL}0% to summon a ghost.',
 		proc: 			'basic',
 		cannot_proc_while_stunned: true,
 		max_ally_units: 4,
@@ -19238,7 +19239,7 @@ var all_abilities = {
 				position: 		'random',
 				not_self: 		true,
 				min_hp: 		1,
-				min_power: 		1,
+				min_power: 		0,
 				highest_power: 	true,
 				side: 			'enemy'
 			},
@@ -19271,7 +19272,7 @@ var all_abilities = {
 				position: 		'random',
 				not_self: 		true,
 				min_hp: 		1,
-				min_power: 		1,
+				min_power: 		0,
 				side: 			'enemy'
 			},
 		},
@@ -19303,13 +19304,13 @@ var all_abilities = {
 				target_amount: 	1,
 				position: 		'random',
 				origin_unit: 	true,
-				min_power: 	1,
+				min_power: 		0,
 				side: 			'enemy'
 			},
 		},
 		effects:{
 			0:{
-				target_projectile: 	'voodoo',
+				projectile: 	'voodoo',
 				type: 			'grant_temp_power',
 				subtypes: 		['weaken','weaken_enemy'],
 				amount: 		'ability_level',
@@ -19334,7 +19335,7 @@ var all_abilities = {
 				target_amount: 1,
 				position: 	'random',
 				origin_unit: true,
-				min_power: 	1,
+				min_power: 	0,
 				side: 		'enemy'
 			},
 		},
