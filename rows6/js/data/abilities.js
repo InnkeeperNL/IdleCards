@@ -1649,7 +1649,10 @@ var all_abilities = {
 			}
 		},
 		animation: 	'combat_zoom',
-		level_cost: 		5,
+		base_cost:{
+			base_cost_id: 		'summon',
+			base_cost_factor: 	0.25,
+		},
 	},
 	bring_conscript:{
 		description: 	'When played, summons {LEVEL} conscript(s).',
@@ -3984,8 +3987,10 @@ var all_abilities = {
 			}
 		},
 		animation: 		'combat_zoom',
-		level_cost: 		8,
-		level_cost_artifact: 	2,
+		base_cost:{
+			base_cost_id: 		'summon',
+			base_cost_factor: 	0.5,
+		},
 	},
 	craft_automaton:{
 		description: 	'Has a {LEVEL}0% chance to add a random automaton card to your hand. If your hand is full, it will add it to your deck instead.',
@@ -18072,9 +18077,11 @@ var all_abilities = {
 			}
 		},
 		animation: 			'combat_zoom',
-		level_cost: 		8,
-		level_cost_spell: 	1,
-		level_cost_hero: 	3,
+		base_cost:{
+			base_cost_id: 		'summon',
+			base_cost_factor: 	0.5,
+			base_cost_hero_factor: 0.25,
+		},
 	},
 	summon_peasant:{
 		description: 	'Summons {LEVEL} peasant(s).',

@@ -522,6 +522,20 @@ var all_chained_achievements = {
 		card_back: 		'arcane_tower',
 		steps: 			4,
 	},
+	automation:{
+		name: 			'automation',
+		description: 	'Play or summon {AMOUNT} automaton card(s).',
+		objective: 		'automaton_card_played',
+		amount: 		1,
+		rewards:{
+			0:{
+				reward_id: 			'stash',
+				reward_amount: 		1
+			},
+		},
+		card_back: 		'golem',
+		steps: 			4,
+	},
 	avoidance:{
 		name: 			'avoidance',
 		description: 	'Have allies avoid an enemy ability in any way {AMOUNT} time(s).',
@@ -672,6 +686,20 @@ var all_chained_achievements = {
 		steps: 			4,
 		step_effect: 	'min_amount',
 		step_amount: 	10,
+	},
+	corruption:{
+		name: 			'corruption',
+		description: 	'Have allies weaken an enemy {AMOUNT} time(s).',
+		objective: 		'ally_performed_weaken',
+		amount: 		1,
+		rewards:{
+			0:{
+				reward_id: 			'stash',
+				reward_amount: 		1
+			},
+		},
+		card_back: 		'corrupted_warrior',
+		steps: 			4,
 	},
 	curse:{
 		name: 			'curse',
