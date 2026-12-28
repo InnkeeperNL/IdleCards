@@ -1356,6 +1356,7 @@ var all_chained_achievements = {
 		},
 		card_back: 		'sporeling',
 		steps: 			4,
+		check_for_suggestions: false,
 	},
 	stasher:{
 		name: 			'stasher',

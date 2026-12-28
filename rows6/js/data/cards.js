@@ -931,6 +931,31 @@ var all_available_cards = {
 		quote: '\"Get ready for a fight!\"',
 		max_in_deck: 1,
 	},
+	battle_warder:{
+		name: 				'battle warder',
+		type: 				'creature',
+		subtypes: 			['human','warrior'],
+		color: 				['colorless'],
+		theme: 				[],
+		craft_theme: 		[],
+		pick_chance: 		1,
+		time: 				1,
+		image: 				'cards/battle_warder.jpg',
+		image_position: 	'top',
+		power: 				3,
+		armor: 				0,
+		health: 			6,
+		abilities: 			{strike: 1, counter_spell: 1},
+		hero_version: 			{
+			theme: 				['subtype_warrior','kill_proc_ability'],
+			not_theme: 			['subtype_rogue','subtype_undead','guard_ability','fortify_ability','fragile_ability','subtype_gear','type_add_card_to_deck_ability','evade_ability','heal_hero_ability'],
+			power: 				3,
+			armor: 				0,
+			health: 			40,
+			abilities: 			{strike_unit: 1, counter_spells: 1},
+		},
+		quote: '\"Let\'s keep it a fair fight.\"',
+	},
 	bee:{
 		name: 				'bee',
 		type: 				'creature',
@@ -988,7 +1013,7 @@ var all_available_cards = {
 		type: 				'artifact',
 		subtypes: 			['food','potion'],
 		color: 				['colorless'],
-		theme: 				['kill_proc_ability'],
+		theme: 				[],
 		not_theme: 			[],
 		craft_theme: 		[],
 		pick_chance: 		1,
@@ -1236,7 +1261,7 @@ var all_available_cards = {
 		abilities: 			{strike: 1, guard: 1, explode: 3},
 		hero_version: 			{
 			theme: 				['subtype_automaton','explode_ability','repairing_ability','sacrifice_ally_ability','summon_creature_ability'],
-			not_theme: 			['subtype_plant','curse_ability','doom_ability','poison_ability','subtype_animal','subtype_undead','damaging_hero','subtype_warrior','summon_artifact_ability'],
+			not_theme: 			['subtype_plant','curse_ability','doom_ability','poison_ability','subtype_animal','subtype_undead','damaging_hero','subtype_warrior','summon_artifact_ability','evade_ability','active_healing_ability'],
 			power: 				1,
 			armor: 				0,
 			health: 			40,
@@ -1652,7 +1677,7 @@ var all_available_cards = {
 		abilities: 			{strike: 1, repair: 1},
 		hero_version: 			{
 			theme: 				['type_structure','repairing_ability'],
-			not_theme: 			['subtype_plant','subtype_fungus','curse_ability'],
+			not_theme: 			['subtype_plant','subtype_fungus','curse_ability','subtype_human'],
 			power: 				2,
 			armor: 				0,
 			health: 			40,
@@ -1881,6 +1906,33 @@ var all_available_cards = {
 		health: 			false,
 		abilities: 			{summon_human: 10, hasten_all_on_act: 1},
 		quote: '\"We need more troops. Anyone will do!\"',
+	},
+	conservator:{
+		name: 				'conservator',
+		type: 				'creature',
+		subtypes: 			['human','clerk'],
+		color: 				['colorless'],
+		theme: 				['fragile_ability','add_artifact_card_to_deck_ability','reclaim_ability'],
+		needs_theme: 		['fragile_ability','add_artifact_card_to_deck_ability'],
+		not_theme: 			['subtype_food','subtype_potion'],
+		craft_theme: 		[],
+		pick_chance: 		1,
+		time: 				1,
+		image: 				'cards/conservator.jpg',
+		image_position: 	'top',
+		power: 				1,
+		armor: 				0,
+		health: 			5,
+		abilities: 			{strike: 1, redraw_fragile_artifact: 1},
+		hero_version: 			{
+			theme: 				['artifact_death_proc_ability','add_artifact_card_to_deck_ability','fragile_ability'],
+			not_theme: 			['limited_uses_ability','subtype_food','subtype_potion','counter_spell_ability'],
+			power: 				1,
+			armor: 				0,
+			health: 			40,
+			abilities: 			{strike_unit: 1, redraw_fragile_artifacts: 10},
+		},
+		quote: '\"See? Just dust it off and you can use it again!\"',
 	},
 	corpse_bug:{
 		name: 				'corpse bug',
@@ -2631,7 +2683,7 @@ var all_available_cards = {
 		type: 				'spell',
 		subtypes: 			['ritual'],
 		color: 				['colorless'],
-		theme: 				['guard_ability','fortify_ability','heal_hero_ability'],
+		theme: 				[],
 		needs_theme: 		[],
 		not_theme: 			['stun_ability'],
 		craft_theme: 		[],
@@ -2729,7 +2781,7 @@ var all_available_cards = {
 		power: 				false,
 		armor: 				0,
 		health: 			false,
-		abilities: 			{final_destroy: 1, fragile: 100},
+		abilities: 			{final_destroy_creature: 1, fragile: 100},
 		quote: '\"Ready to be signed.\"',
 		max_in_deck: 		1,
 	},
@@ -3301,7 +3353,7 @@ var all_available_cards = {
 	flame_dagger:{
 		name: 				'flame dagger',
 		type: 				'artifact',
-		subtypes: 			['weapon'],
+		subtypes: 			['gear'],
 		color: 				['colorless'],
 		theme: 				['damaging_hero','ignite_ability'],
 		not_theme: 			[],
@@ -3358,7 +3410,7 @@ var all_available_cards = {
 		abilities: 			{strike: 1, ignites: 2, flaming_kills: 1},
 		hero_version: 			{
 			theme: 				['burn_ability','subtype_warrior','empower_hero_ability'],
-			not_theme: 			['subtype_witch','subtype_mage','subtype_rogue','damaging_hero','poison_ability','type_structure','subtype_villager','fortify_ability','movement_ability','curse_ability','subtype_tactic','subtype_animal','subtype_ritual'],
+			not_theme: 			['fragile_ability','subtype_witch','subtype_mage','subtype_rogue','damaging_hero','poison_ability','type_structure','subtype_villager','fortify_ability','movement_ability','curse_ability','subtype_tactic','subtype_animal','subtype_ritual'],
 			power: 				2,
 			armor: 				0,
 			health: 			40,
@@ -3369,7 +3421,7 @@ var all_available_cards = {
 	flaming_sword:{
 		name: 				'flaming sword',
 		type: 				'artifact',
-		subtypes: 			['weapon'],
+		subtypes: 			['gear'],
 		color: 				['colorless'],
 		theme: 				['empower_hero_ability','damaging_hero','subtype_warrior','ignite_ability'],
 		not_theme: 			[],
@@ -3397,8 +3449,27 @@ var all_available_cards = {
 		power: 				false,
 		armor: 				0,
 		health: 			false,
-		abilities: 			{flurry: 7, retreat_on_kill: 1},
+		abilities: 			{flurry: 7, retreat_on_kill: 1, minimum_enemies: 1},
 		quote: '\"Mine!\"',
+	},
+	forced_march:{
+		name: 				'forced march',
+		type: 				'spell',
+		subtypes: 			['tactic'],
+		color: 				['colorless'],
+		theme: 				['receive_damage_proc_ability','aoe'],
+		not_theme: 			[],
+		craft_theme: 		[],
+		pick_chance: 		1,
+		time: 				1,
+		image: 				'cards/forced_march.jpg',
+		image_position: 	'top right',
+		power: 				false,
+		armor: 				0,
+		health: 			false,
+		abilities: 			{backlash_all: 3, righthand: 1, minimum_allies: 3},
+		quote: '\"Now march!\"',
+		max_in_deck: 1,
 	},
 	forest_witch:{
 		name: 				'forest witch',
@@ -3594,7 +3665,7 @@ var all_available_cards = {
 		abilities: 			{consume_creature: 1, strike: 1, spawn_sporeling: 2},
 		hero_version: 			{
 			theme: 				['ally_unit_card_played_proc_ability','ally_creature_death_proc_ability','subtype_fungus'],
-			not_theme: 			['subtype_undead','subtype_animal','subtype_insect'],
+			not_theme: 			['subtype_undead','subtype_animal','one_health_creature'],
 			power: 				2,
 			armor: 				0,
 			health: 			40,
@@ -3736,7 +3807,7 @@ var all_available_cards = {
 		abilities: 			{strike: 1, bring_ghost: 2},
 		hero_version: 			{
 			theme: 				['ally_creature_death_proc_ability','move_enemy_to_hand_ability','own_death_proc_ability','sacrifice_ally_ability','subtype_undead'],
-			not_theme: 			['resurrect_ability'],
+			not_theme: 			['resurrect_ability','fragile_ability'],
 			power: 				1,
 			armor: 				0,
 			health: 			40,
@@ -3833,7 +3904,7 @@ var all_available_cards = {
 		abilities: 			{strike: 1},
 		hero_version: 			{
 			theme: 				['structure_death_proc_ability','repairing_ability','type_structure','subtype_arcane'],
-			not_theme: 			['subtype_plant','curse_ability','doom_ability','empower_ally_ability','subtype_wall'],
+			not_theme: 			['subtype_plant','curse_ability','doom_ability','empower_ally_ability','subtype_wall','summon_creature_ability','reclaim_ability'],
 			power: 				3,
 			armor: 				0,
 			health: 			40,
@@ -4253,8 +4324,8 @@ var all_available_cards = {
 		health: 			6,
 		abilities: 			{cleanse: 1, venomous_allies: 3},
 		hero_version: 			{
-			theme: 				['dealt_damage_proc_ability','projectile_ability'],
-			not_theme: 			['burn_ability','empower_any_ability','doom_ability','curse_ability','weaken_ability','break_ability','wither_ability','subtype_undead','type_structure'],
+			theme: 				['dealt_damage_proc_ability','projectile_ability','poison_ability'],
+			not_theme: 			['burn_ability','empower_any_ability','doom_ability','curse_ability','weaken_ability','break_ability','wither_ability','subtype_undead','type_structure','damaging_hero','fragile_ability','subtype_animal'],
 			power: 				false,
 			armor: 				0,
 			health: 			40,
@@ -4885,7 +4956,7 @@ var all_available_cards = {
 		abilities: 			{strike: 1, healing_spells: 1, final_hasten: 1},
 		hero_version: 			{
 			theme: 				['echo_ability','any_spell_card_played_proc_ability','add_spell_card_to_deck_ability'],
-			not_theme: 			['subtype_warrior','subtype_rogue','empower_ally_ability','retreat_ability','subtype_golem','grant_flying_ability',],
+			not_theme: 			['subtype_warrior','subtype_rogue','empower_ally_ability','retreat_ability','subtype_golem','grant_flying_ability','ally_creature_death_proc_ability'],
 			power: 				1,
 			armor: 				0,
 			health: 			40,
@@ -4937,7 +5008,7 @@ var all_available_cards = {
 		abilities: 			{spell_bolt: 1, healing_spells: 1, cleansing_spells: 2},
 		hero_version: 			{
 			theme: 				['echo_ability','any_spell_card_played_proc_ability','subtype_cleric','add_spell_card_to_deck_ability'],
-			not_theme: 			['subtype_witch','subtype_warrior','burn_ability','curse_ability','doom_ability','poison_ability'],
+			not_theme: 			['subtype_witch','subtype_warrior','burn_ability','curse_ability','doom_ability','poison_ability','ally_creature_death_proc_ability'],
 			power: 				false,
 			armor: 				0,
 			health: 			40,
@@ -4961,7 +5032,7 @@ var all_available_cards = {
 		abilities: 			{draw_cards: 10, regenerate_ally: 1, regrows: 10},
 		hero_version: 			{
 			theme: 				['reclaim_ability','subtype_plant','hasten_ability'],
-			not_theme: 			['empower_hero_ability','damaging_hero','subtype_witch','subtype_warrior','poison_ability','type_add_card_to_deck_ability'],
+			not_theme: 			['empower_hero_ability','damaging_hero','subtype_witch','subtype_warrior','poison_ability','type_add_card_to_deck_ability','ally_creature_death_proc_ability'],
 			power: 				false,
 			armor: 				0,
 			health: 			40,
@@ -4987,7 +5058,7 @@ var all_available_cards = {
 		abilities: 			{spell_bolt: 2},
 		hero_version: 			{
 			theme: 				['echo_ability','any_spell_card_played_proc_ability','add_spell_card_to_deck_ability'],
-			not_theme: 			['subtype_witch','subtype_warrior'],
+			not_theme: 			['subtype_witch','subtype_warrior','ally_creature_death_proc_ability'],
 			power: 				false,
 			armor: 				0,
 			health: 			40,
@@ -5056,7 +5127,7 @@ var all_available_cards = {
 		abilities: 			{hasten: 1, spell_bolt: 1, cleansing_spells: 1},
 		hero_version: 			{
 			theme: 				['repairing_ability','echo_ability','any_spell_card_played_proc_ability','add_spell_card_to_deck_ability'],
-			not_theme: 			['subtype_witch','subtype_warrior'],
+			not_theme: 			['subtype_witch','subtype_warrior','ally_creature_death_proc_ability'],
 			power: 				false,
 			armor: 				0,
 			health: 			40,
@@ -5154,7 +5225,7 @@ var all_available_cards = {
 		abilities: 			{strike: 1, spellpower: 5},
 		hero_version: 			{
 			theme: 				['any_spell_card_played_proc_ability','add_spell_card_to_deck_ability','subtype_warrior'],
-			not_theme: 			['subtype_witch','subtype_animal','subtype_undead','dealt_damage_proc_ability','burn_ability','curse_ability'],
+			not_theme: 			['subtype_witch','subtype_animal','subtype_undead','dealt_damage_proc_ability','burn_ability','curse_ability','empower_hero_ability'],
 			power: 				2,
 			armor: 				0,
 			health: 			40,
@@ -5493,7 +5564,7 @@ var all_available_cards = {
 		abilities: 			{ally_runs_away: 1, strike: 1, plunder: 7, hasten: 1},
 		hero_version: 			{
 			theme: 				['subtype_clerk','plunder_ability','summon_artifact_ability','artifact_death_proc_ability'],
-			not_theme: 			['subtype_mage','subtype_warrior','subtype_witch','poison_ability','burn_ability','fragile_ability'],
+			not_theme: 			['subtype_mage','subtype_warrior','subtype_witch','poison_ability','burn_ability','subtype_food'],
 			power: 				1,
 			armor: 				0,
 			health: 			40,
@@ -5811,6 +5882,24 @@ var all_available_cards = {
 		},
 		quote: '\"We will defend our hero with burning poison.\"',
 	},
+	plant_explosives:{
+		name: 				'plant explosives',
+		type: 				'spell',
+		subtypes: 			['tactic'],
+		color: 				['colorless'],
+		theme: 				['ally_creature_death_proc_ability','aoe'],
+		not_theme: 			['subtype_animal'],
+		craft_theme: 		[],
+		pick_chance: 		1,
+		time: 				1,
+		image: 				'cards/plant_explosives.jpg',
+		image_position: 	'right',
+		power: 				false,
+		armor: 				0,
+		health: 			false,
+		abilities: 			{grant_explode: 1, echo: 1},
+		quote: '\"Now we wait...\"',
+	},
 	plasma_strike:{
 		name: 				'plasma strike',
 		type: 				'spell',
@@ -5937,8 +6026,8 @@ var all_available_cards = {
 		health: 			4,
 		abilities: 			{strike: 1, venomous_allies: 2},
 		hero_version: 			{
-			theme: 				['dealt_damage_proc_ability','projectile_ability'],
-			not_theme: 			['burn_ability','empower_any_ability','doom_ability','curse_ability','weaken_ability','break_ability','wither_ability','subtype_undead','type_structure'],
+			theme: 				['dealt_damage_proc_ability','projectile_ability','poison_ability'],
+			not_theme: 			['burn_ability','empower_any_ability','doom_ability','curse_ability','weaken_ability','break_ability','wither_ability','subtype_undead','type_structure','fragile_ability','subtype_animal'],
 			power: 				2,
 			armor: 				0,
 			health: 			40,
@@ -6946,7 +7035,7 @@ var all_available_cards = {
 		power: 				false,
 		armor: 				0,
 		health: 			false,
-		abilities: 			{ally_shield_bashes: 1, echo: 1},
+		abilities: 			{ally_shield_bashes: 1, echo: 1, righthand: 1},
 		quote: '\"A shield has many uses.\" - Theodull, the ancient king',
 	},
 	shield_mage:{
@@ -7016,7 +7105,7 @@ var all_available_cards = {
 		abilities: 			{strike: 1, fortify_hero: 1},
 		hero_version: 			{
 			theme: 				['subtype_warrior','fortify_ability','fortifying_hero'],
-			not_theme: 			['burn_ability','poison_ability','type_structure','retreat_ability','echo_ability','subtype_rogue','subtype_undead'],
+			not_theme: 			['burn_ability','poison_ability','type_structure','retreat_ability','echo_ability','subtype_rogue','subtype_undead','subtype_cleric','fragile_ability'],
 			power: 				2,
 			armor: 				0,
 			health: 			40,
@@ -7059,7 +7148,7 @@ var all_available_cards = {
 		abilities: 			{strike: 1, fortify_self: 1},
 		hero_version: 			{
 			theme: 				['subtype_warrior','fortify_ability','fortifying_hero'],
-			not_theme: 			['burn_ability','poison_ability','type_structure','retreat_ability','echo_ability','subtype_rogue','subtype_undead'],
+			not_theme: 			['burn_ability','poison_ability','type_structure','retreat_ability','subtype_ritual','subtype_rogue','subtype_undead','doom_ability','empower_hero_ability','curse_ability','buff_hero_ability'],
 			power: 				3,
 			armor: 				0,
 			health: 			40,
@@ -7250,7 +7339,7 @@ var all_available_cards = {
 		color: 				['colorless'],
 		theme: 				['enrage_ability','ally_takes_damage_proc_ability','receive_damage_proc_ability'],
 		needs_theme: 		[],
-		not_theme: 			['type_structure'],
+		not_theme: 			['type_structure','resurrect_ability'],
 		craft_theme: 		[],
 		pick_chance: 		1,
 		time: 				1,
@@ -7383,9 +7472,9 @@ var all_available_cards = {
 	spell_blade:{
 		name: 				'spell blade',
 		type: 				'artifact',
-		subtypes: 			['rune','weapon'],
+		subtypes: 			['rune','gear'],
 		color: 				['colorless'],
-		theme: 				['artifact_death_proc_ability','subtype_warrior'],
+		theme: 				['artifact_death_proc_ability','subtype_warrior','fragile_ability'],
 		not_theme: 			[],
 		craft_theme: 		[],
 		pick_chance: 		1,
@@ -7397,6 +7486,33 @@ var all_available_cards = {
 		abilities: 			{empower_arrival: 2, counter_spell: 1},
 		quote: '\"A weapon forged to fight mages.\"',
 		max_in_deck: 		1,
+	},
+	spike_bot:{
+		name: 				'spike bot',
+		type: 				'structure',
+		subtypes: 			['automaton'],
+		color: 				['colorless'],
+		theme: 				[],
+		not_theme: 			['type_creature'],
+		needs_theme: 		[],
+		craft_theme: 		[],
+		pick_chance: 		1,
+		time: 				1,
+		image: 				'cards/spike_bot.jpg',
+		image_position: 	'top',
+		power: 				1,
+		armor: 				0,
+		health: 			6,
+		abilities: 			{strike: 1, thorns: 1},
+		hero_version: 			{
+			theme: 				['subtype_automaton','thorns_ability','repairing_ability','summon_structure_ability'],
+			not_theme: 			['subtype_plant','curse_ability','doom_ability','subtype_animal','subtype_undead','subtype_fungus','sacrifice_ally_ability','damaging_hero'],
+			power: 				2,
+			armor: 				0,
+			health: 			40,
+			abilities: 			{strike_unit: 1, thorns: 1},
+		},
+		quote: '\"Lucia was never one to make something aggressive. But these will make sure they do not dare attack.\"',
 	},
 	sporeling:{
 		name: 				'sporeling',
@@ -7547,11 +7663,11 @@ var all_available_cards = {
 		image_position: 	'top',
 		power: 				false,
 		armor: 				0,
-		health: 			5,
+		health: 			6,
 		abilities: 			{join_walls: 1},
 		hero_version: 			{
-			theme: 				['type_structure','repairing_ability','fortifying_hero'],
-			not_theme: 			['empower_hero_ability','damaging_hero','empower_ally_ability','subtype_plant'],
+			theme: 				['type_structure','repairing_ability'],
+			not_theme: 			['empower_hero_ability','damaging_hero','empower_ally_ability','subtype_plant','fortify_ability'],
 			power: 				false,
 			armor: 				0,
 			health: 			40,
@@ -7606,8 +7722,8 @@ var all_available_cards = {
 		type: 				'spell',
 		subtypes: 			['tactic'],
 		color: 				['colorless'],
-		theme: 				['subtype_plant','grant_regeneration_ability'],
-		not_theme: 			['on_play_proc_ability','receive_damage_proc_ability'],
+		theme: 				['subtype_plant','grant_regeneration_ability','aoe'],
+		not_theme: 			['on_play_proc_ability'],
 		craft_theme: 		[],
 		pick_chance: 		1,
 		time: 				1,
@@ -7665,7 +7781,7 @@ var all_available_cards = {
 	sword:{
 		name: 				'sword',
 		type: 				'artifact',
-		subtypes: 			['weapon'],
+		subtypes: 			['gear'],
 		color: 				['colorless'],
 		theme: 				['subtype_warrior'],
 		craft_theme: 		[],
@@ -7696,7 +7812,7 @@ var all_available_cards = {
 		abilities: 			{strike: 1, adrenaline: 8},
 		hero_version: 			{
 			theme: 				['subtype_warrior'],
-			not_theme: 			['burn_ability','poison_ability','doom_ability','subtype_rogue','subtype_undead'],
+			not_theme: 			['burn_ability','poison_ability','doom_ability','subtype_rogue','subtype_undead','subtype_tactic'],
 			power: 				3,
 			armor: 				0,
 			health: 			40,
@@ -8148,7 +8264,7 @@ var all_available_cards = {
 	venomous_dagger:{
 		name: 				'venomous dagger',
 		type: 				'artifact',
-		subtypes: 			['weapon'],
+		subtypes: 			['gear'],
 		color: 				['colorless'],
 		theme: 				['damaging_hero'],
 		needs_theme: 		['poison_ability','damaging_hero'],
@@ -8773,7 +8889,7 @@ var all_available_cards = {
 		health: 			5,
 		abilities: 			{strike: 1, feast: 1, undead: 1},
 		hero_version: 			{
-			theme: 				['subtype_undead','kill_proc_ability'],
+			theme: 				['subtype_undead','kill_proc_ability','empower_hero_ability'],
 			not_theme: 			['type_structure','evade_ability','movement_ability','sacrifice_ally_ability','subtype_animal','subtype_human'],
 			power: 				2,
 			armor: 				0,
@@ -10370,13 +10486,21 @@ function check_no_aoe_yet(show_found){
 		if(card_info['hero_version'] != undefined && card_info['hero_version']['theme'] != undefined)
 		{
 			var hero_can_use_aoe = false;
-			eachoa(all_aoe_themes, function(theme, theme_count){
+			var cards_used_by_hero = get_pickable_deck_cards(1, card_id);
+			eachoa(cards_used_by_hero, function(used_card_id, useless_info){
+				if(match_array_values('aoe',all_available_cards[used_card_id]['theme']) != false)
+				{
+					hero_can_use_aoe = true;
+					if(show_found != undefined && show_found == true){console.log(card_id + ' uses ' + used_card_id + ' (aoe)');}
+				}
+			});
+			/*eachoa(all_aoe_themes, function(theme, theme_count){
 				if(theme != 'aoe' && match_array_values(theme, card_info['hero_version']['theme']))
 				{
 					hero_can_use_aoe = true;
 					if(show_found != undefined && show_found == true){console.log(card_id + ' uses ' + theme + ' aoe');}
 				}
-			});
+			});*/
 			if(hero_can_use_aoe == false)
 			{
 				incomplete_count++;
@@ -10609,18 +10733,21 @@ function count_card_subtypes(type){
 	return card_subtypes;
 }
 
-function count_quest_cards(){
+function count_quest_cards(show_result){
 	var all_needed_cards = {};
 	var achievement_factors = {};
 	eachoa(all_chained_achievements, function(quest_id, quest_info){
-		var current_quest_proc = quest_info['objective'] + '';
-		var card_needed = current_quest_proc.replaceAll('_card_played', '');
-		if(current_quest_proc != card_needed && card_needed == card_needed.replaceAll('_times', ''))
+		if(quest_info['check_for_suggestions'] == undefined || quest_info['check_for_suggestions'] == true)
 		{
-			all_needed_cards[card_needed] = 0;
-			if(achievement_factors[card_needed] == undefined)
+			var current_quest_proc = quest_info['objective'] + '';
+			var card_needed = current_quest_proc.replaceAll('_card_played', '');
+			if(current_quest_proc != card_needed && card_needed == card_needed.replaceAll('_times', ''))
 			{
-				achievement_factors[card_needed] = quest_info['amount'] / 10;
+				all_needed_cards[card_needed] = 0;
+				if(achievement_factors[card_needed] == undefined)
+				{
+					achievement_factors[card_needed] = quest_info['amount'] / 10;
+				}
 			}
 		}
 	});
@@ -10650,24 +10777,30 @@ function count_quest_cards(){
 		}
 	});
 	all_needed_cards = sortObj(all_needed_cards, 'value');
-	eachoa(all_needed_cards, function(needed_card_id, needed_card_amount){
-		console.log(needed_card_id + ': ' + needed_card_amount);
-	});
+	if(show_result != undefined)
+	{
+		eachoa(all_needed_cards, function(needed_card_id, needed_card_amount){
+			console.log(needed_card_id + ': ' + needed_card_amount);
+		});
+	}
 	return all_needed_cards;
 }
 
-function count_quest_ability_cards(){
+function count_quest_ability_cards(show_result){
 	var all_needed_cards = {};
 	var achievement_factors = {};
 	eachoa(all_chained_achievements, function(quest_id, quest_info){
-		var current_quest_proc = quest_info['objective'] + '';
-		var card_needed = current_quest_proc.replaceAll('ally_performed_', '');
-		if(current_quest_proc != card_needed && card_needed == card_needed.replaceAll('_times', '') && card_needed == card_needed.replaceAll('_total', ''))
+		if(quest_info['check_for_suggestions'] == undefined || quest_info['check_for_suggestions'] == true)
 		{
-			all_needed_cards[card_needed] = 0;
-			if(achievement_factors[card_needed] == undefined)
+			var current_quest_proc = quest_info['objective'] + '';
+			var card_needed = current_quest_proc.replaceAll('ally_performed_', '');
+			if(current_quest_proc != card_needed && card_needed == card_needed.replaceAll('_times', '') && card_needed == card_needed.replaceAll('_total', ''))
 			{
-				achievement_factors[card_needed] = quest_info['amount'] / 10;
+				all_needed_cards[card_needed] = 0;
+				if(achievement_factors[card_needed] == undefined)
+				{
+					achievement_factors[card_needed] = quest_info['amount'] / 10;
+				}
 			}
 		}
 	});
@@ -10702,9 +10835,12 @@ function count_quest_ability_cards(){
 	});
 
 	all_needed_cards = sortObj(all_needed_cards, 'value');
-	eachoa(all_needed_cards, function(needed_card_id, needed_card_amount){
-		console.log(needed_card_id + ': ' + nFormatter(needed_card_amount, 1));
-	});
+	if(show_result != undefined)
+	{
+		eachoa(all_needed_cards, function(needed_card_id, needed_card_amount){
+			console.log(needed_card_id + ': ' + nFormatter(needed_card_amount, 1));
+		});
+	}
 	return all_needed_cards;
 }
 
@@ -11527,8 +11663,10 @@ function get_used_by_most_heroes(){
 	console.log(max_used_card + ' is used by ' + max_used + ' heroes');
 }
 
-function do_all_checks(){
-	check_all_pickable_deck_cards(15,30);
+function do_all_checks(min_deck_count, max_deck_count){
+	if(min_deck_count == undefined){min_deck_count = 15;}
+	if(max_deck_count == undefined){max_deck_count = 30;}
+	check_all_pickable_deck_cards(min_deck_count,max_deck_count);
 	check_no_aoe_yet();
 	check_no_artifact_yet();
 }

@@ -5356,6 +5356,19 @@ function check_unit_alive(unit_id, origin_id, forced_death, subtypes){
 
 			if(battle_info.combat_units[unit_id] != undefined)
 			{
+				if(battle_info.combat_units[origin_id] != undefined)
+				{
+					check_ability_procs(unit['side'], temp_unit_type + '_killed', origin_id);
+					if(unit['side'] != battle_info.combat_units[origin_id]['side'])
+					{
+						check_ability_procs(battle_info.combat_units[origin_id]['side'], 'kill_enemy', origin_id);
+					}
+					if(origin_id < 3)
+					{
+						check_ability_procs(battle_info.combat_units[origin_id]['side'], 'hero_kill', origin_id);
+					}
+				}
+
 				if(battle_info.combat_units[origin_id] != undefined){
 					eachoa(battle_info.combat_units[origin_id]['abilities'], function(ability_key, ability_level){
 						if(match_array_values(all_abilities[ability_key]['proc'], ['kill','kill_' + temp_unit_type]) == true)
@@ -5373,18 +5386,6 @@ function check_unit_alive(unit_id, origin_id, forced_death, subtypes){
 							}
 						}
 					});
-				}
-				if(battle_info.combat_units[origin_id] != undefined)
-				{
-					check_ability_procs(unit['side'], temp_unit_type + '_killed', origin_id);
-					if(unit['side'] != battle_info.combat_units[origin_id]['side'])
-					{
-						check_ability_procs(battle_info.combat_units[origin_id]['side'], 'kill_enemy', origin_id);
-					}
-					if(origin_id < 3)
-					{
-						check_ability_procs(battle_info.combat_units[origin_id]['side'], 'hero_kill', origin_id);
-					}
 				}
 				
 			}

@@ -7258,7 +7258,7 @@ var all_abilities = {
 			0:{
 				projectile: 	'power',
 				type: 			'grant_temp_power',
-				subtypes: 		['empower_any','empower_ally'],
+				subtypes: 		['empower_any','empower_self'],
 				amount: 		'target_count',
 				targets_to_count:{
 					targets:{
@@ -8129,12 +8129,45 @@ var all_abilities = {
 		description: 	'When this is destroyed, it destroys {LEVEL} random enemy unit(s).',
 		proc: 			'own_death',
 		cannot_proc_while_stunned: true,
+		proc_while_dead: true,
 		proc_amount: 	'ability_level',
 		targets:	{
 			0:{
 				target: 	'unit',
 				target_amount: 1,
 				position: 	'random',
+				side: 		'enemy'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 'death',
+				type: 		'destroy',
+				subtypes: 	['destroy'],
+				amount: 	1,
+			},
+		},
+		animation: 		'combat_zoom',
+		base_cost:{
+			base_cost_id: 'destroy',
+			base_cost_factor: 1,
+		},
+		ability_level_cost_factors:{
+			resurrect: 		4,
+		},
+	},
+	final_destroy_creature:{
+		description: 	'When this is destroyed, it destroys {LEVEL} random enemy creature unit(s).',
+		proc: 			'own_death',
+		cannot_proc_while_stunned: true,
+		proc_while_dead: true,
+		proc_amount: 	'ability_level',
+		targets:	{
+			0:{
+				target: 	'unit',
+				target_amount: 1,
+				position: 	'random',
+				not_types: 	['structure','artifact','spell'],
 				side: 		'enemy'
 			},
 		},
@@ -9205,8 +9238,8 @@ var all_abilities = {
 		animation: 		'attack',
 		base_cost:{
 			base_cost_id: 		'strike',
-			base_cost_factor: 	1,
-			base_cost_spell_factor: 0.25,
+			base_cost_factor: 	1.25,
+			base_cost_spell_factor: 0.35,
 		},
 		average_hits: 	'ability_level',
 	},
@@ -10020,6 +10053,7 @@ var all_abilities = {
 		base_cost:{
 			base_cost_id: 		'strike',
 			base_cost_factor: 	2,
+			base_cost_spell_factor: 0.5,
 		},
 	},
 	grant_one_turn_cursed_touch:{
@@ -12060,7 +12094,7 @@ var all_abilities = {
 			0:{
 				projectile: 'death',
 				type: 		'destroy',
-				subtypes: 	['destroy','fragile'],
+				subtypes: 	['destroy','fragile','limited_uses'],
 				amount: 	1,
 			},
 		},
@@ -14385,14 +14419,16 @@ var all_abilities = {
 			}
 		},
 		animation: 			'combat_zoom',
-		level_cost: 		4,
-		level_cost_hero: 	1,
+		base_cost:{
+			base_cost_id: 'summon',
+			base_cost_factor: 0.5/4,
+		},
 	},
 	redraw_fragile_artifacts:{
-		description: 	'Has a 25% chance to return {LEVEL} fragile artifact card(s) in your grave to your hand.',
+		description: 	'Has a {LEVEL}0% chance to return a fragile artifact card in your grave to your hand.',
 		cannot_proc_while_stunned: true,
-		proc_chance: 	25,
-		proc_amount: 	'ability_level',
+		proc_chance: 	10,
+		proc_factor: 	'ability_level',
 		hero_tactics: 	['type_artifact'],
 		targets:	{
 			0:{
@@ -14415,7 +14451,10 @@ var all_abilities = {
 			}
 		},
 		animation: 			'combat_zoom',
-		level_cost: 		4,
+		base_cost:{
+			base_cost_id: 'summon',
+			base_cost_factor: 0.5/10,
+		},
 	},
 	/*regenerate:{
 		description: 	'Heals itself by {LEVEL} each turn.',
