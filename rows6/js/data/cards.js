@@ -5457,10 +5457,10 @@ var all_available_cards = {
 		hero_version: 			{
 			theme: 				['subtype_witch'],
 			not_theme: 			['retreat_ability'],
-			power: 				2,
+			power: 				1,
 			armor: 				0,
 			health: 			40,
-			abilities: 			{curse: 1, nurture: 2},
+			abilities: 			{strike_unit: 1, nurture: 2},
 		},
 		quote: '\"The goddesses bled our sons and lovers for their Great War, and when there was nothing left, they looked to us.\"<br/><br/>Credit: Pyrothecat',
 	},
