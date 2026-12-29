@@ -6461,7 +6461,7 @@ var all_abilities = {
 		},
 	},
 	empower_arrivals:{
-		description: 	'When any ally creature unit that has power enters the game, it has a {LEVEL}0% chance to gain 1 power.',
+		description: 	'When any ally creature unit that has power enters the game, it has a {LEVEL}0% chance to gain 1 temporary power.',
 		proc: 			'ally_unit_card_played',
 		cannot_proc_while_stunned: true,
 		origin_not_self: 	true,
@@ -6483,7 +6483,7 @@ var all_abilities = {
 		effects:{
 			0:{
 				projectile: 	'power',
-				type: 			'increase_power',
+				type: 			'grant_temp_power',
 				subtypes: 		['empower_any','empower_ally'],
 				amount: 		1
 			},
@@ -6491,8 +6491,8 @@ var all_abilities = {
 		animation: 			'combat_zoom',
 		base_cost:{
 			base_cost_id: 'empower',
-			base_cost_factor: 1/10,
-			base_cost_hero_factor: 2/10,
+			base_cost_factor: 1/10/4,
+			base_cost_hero_factor: 2/10/4,
 		},
 	},
 	empower_creature:{
@@ -12675,10 +12675,9 @@ var all_abilities = {
 		description: 	'A random non-undead ally creature with 1 health gains {LEVEL} health permanently.',
 		cannot_proc_while_stunned: true,
 		scales: 		true,
-		hero_tactics: 	['active_healing_ability','plated_ability','resist_magic_ability'],
 		targets:	{
 			0:{
-				target: 		'unit',
+				target: 		'unit_or_hero',
 				target_amount: 	1,
 				position: 		'random',
 				not_types: 		['structure','object'],
@@ -12692,13 +12691,16 @@ var all_abilities = {
 			0:{
 				projectile: 	'bolster',
 				type: 			'increase_health',
-				subtypes: 		['bolster','nurture'],
+				subtypes: 		['bolster','bolster_ally','nurture'],
 				amount: 		'ability_level'
 			}
 		},
 		animation: 			'combat_zoom',
-		level_cost: 		1,
-		level_cost_spell: 	0.25,
+		base_cost:{
+			base_cost_id: 'bolster',
+			base_cost_factor: 0.5,
+			base_cost_spell_factor: 0.125,
+		},
 	},
 	once_per_enemy:{
 		description: 	'This spell fires an additional time for every enemy unit in play when played.',
@@ -17122,12 +17124,12 @@ var all_abilities = {
 		additional_levels_cost: 2,
 	},
 	steal:{
-		description: 	'If the enemy has at least {LEVEL} artifact(s), when this deals damage to the enemy hero, gain control over an enemy artifact. Can only be used if you have less than 5 artifacts in play.',
+		description: 	'When this deals damage to the enemy hero, gain control over an enemy artifact. Can be used once and only if you have less than 5 artifacts in play.',
 		proc: 			'dealt_damage_to_hero',
 		ability_subtypes: 	['dealt_damage_proc'],
 		cannot_proc_while_stunned: true,
 		max_ally_artifacts: 4,
-		min_enemy_artifacts: 'ability_level',
+		remove_skill_after_use: 'steal',
 		targets:	{
 			0:{
 				target: 	'artifact',
@@ -17145,8 +17147,14 @@ var all_abilities = {
 			}
 		},
 		animation: 		'combat_zoom',
-		level_cost: 	-1,
-		cost_adjustment: 5,
+		base_cost:{
+			base_cost_id: 	'destroy',
+			base_cost_factor: 0.4,
+		},
+		ability_level_cost_factors:{
+			coward:  		2,
+			retreat: 		2,
+		},
 	},
 	stealth:{
 		description: 	'Gives this unit a 100% chance to avoid any incoming melee or projectile effect. This ability is removed when it has affect.',

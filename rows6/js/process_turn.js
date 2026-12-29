@@ -581,6 +581,7 @@ function get_pickable_deck_cards(hero_side, fixed_hero, show_picking){
 	var check_artifacts = false;
 	var current_artifact_count = 0;
 	var current_card_counts = {};
+	var uniques_in_play = {};
 	if(hero_side == undefined){hero_side = 2;}
 	if(fixed_hero == undefined)
 	{
@@ -591,12 +592,16 @@ function get_pickable_deck_cards(hero_side, fixed_hero, show_picking){
 	var current_theme = all_available_cards[current_hero]['hero_version']['theme'];
 	var current_not_theme = all_available_cards[current_hero]['hero_version']['not_theme'];
 	var pickable_deck_cards = {};
-	if(check_artifacts == true && hero_side == 1)
+	if(check_artifacts == true)
 	{
-		eachoa(battle_info['deck_1'], function(card_key, card_info){
+		eachoa(battle_info['deck_' + hero_side], function(card_key, card_info){
 			if(all_available_cards[card_info['card_id']]['type'] == 'artifact' && card_info['status'] != 'grave')
 			{
 				current_artifact_count++;
+			}
+			if(all_available_cards[card_info['card_id']]['unique'] != undefined)
+			{
+				uniques_in_play[card_info['card_id']] = true;
 			}
 			if(card_info['status'] != 'grave' || all_available_cards[card_info['card_id']]['color'] == 'purple')
 			{
@@ -611,7 +616,7 @@ function get_pickable_deck_cards(hero_side, fixed_hero, show_picking){
 	if(hero_side == 2)
 	{
 		eachoa(gamedata['owned_cards'], function(card_id, owned_amount){
-			if(all_available_cards[card_id]['pick_chance'] > 0)
+			if(all_available_cards[card_id]['pick_chance'] > 0 && uniques_in_play[card_id] == undefined)
 			{
 				if(all_available_cards[card_id]['type'] == 'creature' || all_available_cards[card_id]['type'] == 'structure' || all_available_cards[card_id]['type'] == 'artifact' || all_available_cards[card_id]['type'] == 'spell')
 				{
@@ -628,7 +633,7 @@ function get_pickable_deck_cards(hero_side, fixed_hero, show_picking){
 	else
 	{
 		eachoa(all_available_cards, function(card_id, owned_amount){
-			if(all_available_cards[card_id]['pick_chance'] > 0)
+			if(all_available_cards[card_id]['pick_chance'] > 0 && uniques_in_play[card_id] == undefined)
 			{
 				if(all_available_cards[card_id]['type'] == 'creature' || all_available_cards[card_id]['type'] == 'structure' || all_available_cards[card_id]['type'] == 'artifact' || all_available_cards[card_id]['type'] == 'spell')
 				{
@@ -658,6 +663,14 @@ function get_pickable_deck_cards(hero_side, fixed_hero, show_picking){
 			}
 		});
 	}
+
+	eachoa(pickable_deck_cards, function(card_id, useless_data){
+		if(card_id == current_hero && all_available_cards[current_hero]['unique'] != undefined)
+		{
+
+			delete pickable_deck_cards[card_id];
+		}
+	});
 	return pickable_deck_cards;
 }
 
