@@ -504,6 +504,8 @@
 				<!-- <button class="menu_button" data-target-content="options" onclick="run_intro(true)">INTRO</button>
 				<button class="menu_button" data-target-content="redeem_code">REDEEM CODE</button> -->
 				<!-- <button class="menu_button" data-target-content="icons">ICONS</button> -->
+				<button class="menu_button" data-target-content="options" onclick="disable_tutorials()">DISABLE TIPS</button>
+				<button class="menu_button" data-target-content="options" onclick="reset_tutorials()">RESET TIPS</button>
 				<button class="menu_button" data-target-content="importexport">IMPORT<br/>EXPORT</button>
 				<button class="menu_button" data-target-content="reset_game">RESET ACCOUNT</button>
 
@@ -962,8 +964,9 @@
 		$('.detail_overlay .card_detail').html('<div class="big_text">Checking cards...<br/><span class="card_checking_progress"></span></div>');
 		setTimeout(function(){
 			check_all_cards();
-			$('.detail_overlay .card_detail').html('<div class="big_text">Generating recipes...<br/><span class="recipe_generation_progress"></span></div>');
+			$('.detail_overlay .card_detail').html('<div class="big_text">Building decks...</div>');
 			setTimeout(function(){	
+				get_used_by_heroes();
 				//generate_all_recipes();
 				setTimeout(function(){
 					$('.detail_overlay').addClass('hidden');
@@ -1043,6 +1046,8 @@
 		var possible_extra_function = window['show_' + content_id]; 
 
 		if (typeof possible_extra_function === "function") possible_extra_function();
+
+		check_tutorials('show_' + content_id);
 
 	};
 

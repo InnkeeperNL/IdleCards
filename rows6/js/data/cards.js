@@ -5505,7 +5505,7 @@ var all_available_cards = {
 		abilities: 			{strike: 1, first_aid: 1},
 		hero_version: 			{
 			theme: 				['receive_damage_proc_ability','ally_takes_damage_proc_ability'],
-			not_theme: 			['type_structure','fear_ability','poison_ability'],
+			not_theme: 			['type_structure','fear_ability','poison_ability','burn_ability'],
 			power: 				2,
 			armor: 				0,
 			health: 			40,
@@ -5676,7 +5676,8 @@ var all_available_cards = {
 		type: 				'spell',
 		subtypes: 			['ritual'],
 		color: 				['colorless'],
-		theme: 				['one_health_creature'],
+		theme: 				['one_health_creature','ally_takes_damage_proc_ability','receive_damage_proc_ability'],
+		not_theme: 			['type_structure'],
 		pick_chance: 		1,
 		time: 				1,
 		image: 				'cards/mothers_love.jpg',
@@ -8791,7 +8792,7 @@ var all_available_cards = {
 		abilities: 			{strike: 1, guard: 1},
 		hero_version: 			{
 			theme: 				['receive_damage_proc_ability'],
-			not_theme: 			['type_structure','ally_hero_damaged_proc_ability'],
+			not_theme: 			['type_structure','ally_hero_damaged_proc_ability','curse_ability','doom_ability'],
 			power: 				2,
 			armor: 				0,
 			health: 			40,
@@ -11857,12 +11858,14 @@ function get_used_by_heroes(look_for_card){
 				card_info['hero_deck'] = get_pickable_deck_cards(1, card_id);
 			}
 			//var possible_picks = get_pickable_deck_cards(1, card_id);
-			eachoa(card_info['hero_deck'], function(card_id_2, card_pickable){
-				if(look_for_card != undefined && look_for_card == card_id_2)
-				{
-					all_chosen_cards[card_id] = true;
-				}
-			});
+			if(look_for_card != undefined){
+				eachoa(card_info['hero_deck'], function(card_id_2, card_pickable){
+					if(look_for_card != undefined && look_for_card == card_id_2)
+					{
+						all_chosen_cards[card_id] = true;
+					}
+				});
+			}
 		}
 	});
 	return all_chosen_cards;

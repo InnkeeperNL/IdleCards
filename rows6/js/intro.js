@@ -318,3 +318,66 @@ eachoa(intro_steps, function(step_number, step_info){
 		}
 	}
 });
+
+var all_tutorials = {
+	show_daily_quests:{
+		0:{
+			text: 	'<b>Daily quests:</b><br/><br/>These quests will get you some shards every day.<br/>Shards are hard to come by, so be sure to complete these.',
+		}
+	},
+	show_daily_reward:{
+		0:{
+			text: 	'<b>Daily rewards:</b><br/><br/>You can claim this reward every day. The amount of rewards increases every time you do, but resets once every 18 days.',
+		}
+	},
+	show_deck_edit:{
+		0:{
+			text: 	'<b>Your hero:</b><br/><br/>You can choose which hero to use here.<br/><br/>You can see all the cards it can use at the bottom left. All collected cards are highlighted.<br/><br/>All heroes use between 15 and 30 cards.',
+		}
+	},
+	show_home:{
+		0:{
+			text: 	'<b>Welcome!</b><br/><br/>Feel free to look around.<br/><br/>When you want to start fighting enemies, move to "SUMMON".',
+		}
+	},
+	show_summon:{
+		0:{
+			text: 	'<b>Summoning:</b><br/><br/>Press the summon button to look for an enemy.<br/><br/>You can choose not to fight an enemy by clearing the summon.<br/><br/>Choose you hero wisely when fighting.',
+		}
+	},
+	
+}
+
+function reset_tutorials(){
+	gamedata['shown_tutorials'] = {};
+	show_message('Tips are reset');
+}
+
+function disable_tutorials(){
+	gamedata['shown_tutorials'] = {};
+	eachoa(all_tutorials, function(tutorial_id, tutorial_info){
+		gamedata['shown_tutorials'][tutorial_id] = true;
+	});
+	show_message('Tips are disabled');
+}
+
+function check_tutorials(chapter){
+	if(gamedata['shown_tutorials'] == undefined){gamedata['shown_tutorials'] = {};}
+	if(all_tutorials[chapter] != undefined && gamedata['shown_tutorials'][chapter] == undefined)
+	{
+		show_tutorial(chapter);
+	}
+}
+
+function show_tutorial(chapter, subchapter){
+	if(subchapter == undefined){subchapter = 0;}
+	console.log(chapter);
+
+	if(all_tutorials[chapter] != undefined && gamedata['shown_tutorials'][chapter] == undefined)
+	{
+		gamedata['shown_tutorials'][chapter] = true;
+		//$('.detail_overlay').addClass('non_clickable');
+		$('.detail_overlay').removeClass('hidden');
+		$('.detail_overlay .card_detail').html('<div class="tutorial_text">' + all_tutorials[chapter][subchapter]['text'] + '</div><div class="close_tutorial_button"></div>');
+	}
+}

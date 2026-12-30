@@ -2017,6 +2017,7 @@
 	display: inline-block;
 }*/
 
+.close_tutorial_button,
 .hide_pickable_deck_cards_button,
 .show_pickable_deck_cards_button
 {
@@ -2039,6 +2040,13 @@
 	background-size:80%;
 	background-repeat: no-repeat;
 	background-position: center;
+}
+
+.close_tutorial_button
+{
+	background-image: url(../images/cancel.svg);
+	border: none;
+	background-color: transparent;
 }
 
 .hide_pickable_deck_cards_button
