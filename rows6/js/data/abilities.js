@@ -8278,6 +8278,37 @@ var all_abilities = {
 			resurrect: 		2,
 		},
 	},
+	final_empower:{
+		description: 	'When destroyed, an ally creature units that has power gain {LEVEL} power. Cannot affect heroes.',
+		proc: 			'own_death',
+		proc_while_dead: true,
+		cannot_proc_while_stunned: true,
+		scales: 		true,
+		targets:	{
+			0:{
+				target: 		'unit',
+				target_amount: 	1,
+				position: 		'random',
+				not_types: 		['object','structure'],
+				min_hp: 		1,
+				min_power: 		0,
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'power',
+				type: 			'increase_power',
+				subtypes: 		['empower_any','empower_ally'],
+				amount: 		'ability_level'
+			},
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 'empower',
+			base_cost_factor: 1/2,
+		},
+	},
 	final_empower_all:{
 		description: 	'When destroyed, all ally creature units that have power gain {LEVEL} power. Cannot affect heroes.',
 		proc: 			'own_death',
@@ -9049,7 +9080,6 @@ var all_abilities = {
 		cannot_proc_while_stunned: true,
 		delay: 			1,
 		scales: 		true,
-		hero_tactics: 	['type_creature','plated_ability','fortify_ability'],
 		targets:	{
 			0:{
 				target: 		'unit_or_hero',
@@ -9434,7 +9464,6 @@ var all_abilities = {
 		cannot_proc_while_stunned: true,
 		do_not_pause_between: true,
 		scales: 		true,
-		hero_tactics: 	['active_healing_ability','plated_ability','cleanse_ally_ability'],
 		targets:	{
 			0:{
 				target: 		'unit_or_hero',
@@ -9465,7 +9494,6 @@ var all_abilities = {
 		description: 	'A random ally unit or hero gains {LEVEL} shield. Cannot affect itself. {SHIELD}',
 		cannot_proc_while_stunned: true,
 		scales: 		true,
-		hero_tactics: 	['active_healing_ability','plated_ability','cleanse_ally_ability'],
 		targets:	{
 			0:{
 				target: 		'unit_or_hero',
@@ -10595,7 +10623,6 @@ var all_abilities = {
 		description: 	'Heals a random damaged ally creature {LEVEL} time(s).',
 		cannot_proc_while_stunned: true,
 		scales: 		true,
-		hero_tactics: 	['cleanse_ally_ability','type_creature','plated_ability','resist_magic_ability'],
 		proc_amount: 	'ability_level',
 		targets:	{
 			0:{
@@ -10628,7 +10655,6 @@ var all_abilities = {
 		description: 	'Heals all damaged ally creatures by {LEVEL}.',
 		cannot_proc_while_stunned: true,
 		scales: 		true,
-		hero_tactics: 	['cleanse_ally_ability','type_creature','plated_ability','resist_magic_ability'],
 		targets:	{
 			0:{
 				target: 		'unit_or_hero',
@@ -12928,12 +12954,12 @@ var all_abilities = {
 		level_cost_hero: 3,
 	},
 	plated:{
-		description: 	'Reduces incoming physical damage down to {LEVEL}.',
+		description: 	'Has a 50% chance to reduce incoming physical damage to 0.',
 		proc: 			'max_incoming_damage',
+		reduce_chance: 	50,
 		subtypes: 		['physical'],
 		negated_by: 	['ignores_armor'],
-		amount: 		'ability_level',
-		scales: 		true,
+		amount: 		0,
 		targets:	{
 			0:{
 				target: 		'unit_or_hero',
@@ -12950,8 +12976,11 @@ var all_abilities = {
 				increase_timeout: 	-1500,
 			}
 		},
-		level_cost: 		1,
+		level_cost: 		0.5,
+		level_cost_hero: 	1,
+		min_cost: 			1,
 		cost_factor: 		'health',
+		max_level: 			1,
 	},
 	plunder:{
 		description: 	'When this deals damage to the enemy hero, this has a {LEVEL}0% chance to destroy 1 enemy artifact.',
@@ -14827,6 +14856,34 @@ var all_abilities = {
 		level_cost: 	3,
 		cost_factor: 	'full',
 	},
+	release_ghost:{
+		description: 	'Summons {LEVEL} ghost(s) when destroyed.',
+		proc: 			'own_death',
+		proc_while_dead: true,
+		max_ally_units: 4,
+		proc_amount: 'ability_level',
+		targets:	{
+			0:{
+				target: 		'hero',
+				target_amount: 	1,
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				type: 		'summon_unit',
+				subtypes: 	['summon_ally','summon_creature'],
+				card_id: 	'ghost',
+				amount: 	1
+			}
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 		'summon',
+			base_cost_factor: 	0.7/4,
+			base_cost_spell_factor: 0.2,
+		},
+	},
 	release_sporeling:{
 		description: 	'Summons {LEVEL} sporeling(s) when destroyed.',
 		proc: 			'own_death',
@@ -14973,6 +15030,7 @@ var all_abilities = {
 			}
 		},
 		level_cost: 		0.25,
+		level_cost_hero: 	0.5,
 		min_cost: 			1,
 		cost_factor: 		'health',
 		max_level: 			1,
