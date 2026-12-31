@@ -8372,6 +8372,37 @@ var all_abilities = {
 		},
 		level_cost: 	2,
 	},
+	final_enrage_allies:{
+		description: 	'When destroyed, all ally creatures that have power gain {LEVEL} temporary power. ',
+		proc: 			'own_death',
+		proc_while_dead: true,
+		cannot_proc_while_stunned: true,
+		scales: 		true,
+		targets:	{
+			0:{
+				target: 		'unit_or_hero',
+				target_amount: 	6,
+				position: 		'random',
+				not_types: 		['object','structure'],
+				min_hp: 		1,
+				min_power: 		0,
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 	'power',
+				type: 			'grant_temp_power',
+				subtypes: 		['empower_any','empower_ally','enrage'],
+				amount: 		'ability_level'
+			},
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 'empower',
+			base_cost_factor: 1/2,
+		},
+	},
 	final_grant_charge:{
 		name: 			'final grant: charge',
 		ability_subtypes: ['movement','charge'],
