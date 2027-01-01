@@ -6967,9 +6967,9 @@ var all_available_cards = {
 		power: 				false,
 		armor: 				0,
 		health: 			false,
-		abilities: 			{discard_unplayed: 1, reclaim: 10},
+		abilities: 			{reclaim: 5},
 		quote: '\"Once use by the librarians of Thull, those glasses were used for important research.\"',
-		max_in_deck: 		1,
+		max_in_deck: 		2,
 	},
 	rusty_shield:{
 		name: 				'rusty shield',

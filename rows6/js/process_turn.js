@@ -669,42 +669,65 @@ function get_pickable_deck_cards(hero_side, fixed_hero, show_picking){
 		{
 			delete pickable_deck_cards[card_id];
 		}
-		if(check_artifacts == true && hero_side == 1)
-		{
+	});
+
+	if(check_artifacts == true && hero_side == 1)
+	{
+		var temp_pickable_deck_cards = true_copyobject(pickable_deck_cards);
+		eachoa(temp_pickable_deck_cards, function(card_id, useless_data){
+		
 			// CHECK WETHER CARDS HAVE A TARGET FOR ENEMY
 			var this_card_has_targets = false;
 			eachoa(all_available_cards[card_id]['abilities'], function(ability_id,ability_level){
 				if(this_card_has_targets == false)
 				{
-					var current_ability = true_copyobject(all_abilities[ability_id]);
-					if(current_ability['cannot_proc_while_stunned'] != undefined){delete current_ability['cannot_proc_while_stunned'];}
-					if(current_ability['targets'] != undefined)
+					if(ability_id != 'strike' || count_object(all_available_cards[card_id]['abilities'] == 1))
 					{
-						eachoa(current_ability['targets'], function(target_peramaters_id, target_peramaters){
-							var ability_targets = {};
-							if(check_ability_can_fire(1, current_ability, ability_level, 1) != false)
-							{
-								var fake_targets = true_copyobject(target_peramaters);
-								if(fake_targets['origin_unit'] != undefined){delete fake_targets['origin_unit'];}
-								if(fake_targets['not_self'] != undefined){delete fake_targets['not_self'];}
-								if(fake_targets['card_ids'] != undefined){delete fake_targets['card_ids'];}
-								ability_targets = find_targets(1, fake_targets, undefined, ability_level, current_ability, undefined);
-							}
-							if(count_object(ability_targets) > 0)
-							{
-								this_card_has_targets = true;
-							}
-						});
+						var current_ability = true_copyobject(all_abilities[ability_id]);
+						if(current_ability['cannot_proc_while_stunned'] != undefined){delete current_ability['cannot_proc_while_stunned'];}
+						if(current_ability['targets'] != undefined)
+						{
+							eachoa(current_ability['targets'], function(target_peramaters_id, target_peramaters){
+								var ability_targets = {};
+								if(check_ability_can_fire(1, current_ability, ability_level, 1) != false)
+								{
+									var fake_targets = true_copyobject(target_peramaters);
+									if(fake_targets['origin_unit'] != undefined){delete fake_targets['origin_unit'];}
+									if(fake_targets['not_self'] != undefined){delete fake_targets['not_self'];}
+									if(fake_targets['card_ids'] != undefined){delete fake_targets['card_ids'];}
+									
+									ability_targets = find_targets(1, fake_targets, undefined, ability_level, current_ability, undefined);
+									if(count_object(ability_targets) == 0 && fake_targets['position'] != undefined && fake_targets['position'] == 'self')
+									{
+										ability_targets = {0:true};
+									}
+								}
+								if(count_object(ability_targets) > 0)
+								{
+									this_card_has_targets = true;
+								}
+							});
+						}
 					}
 				}
 			});
 			if(this_card_has_targets == false)
 			{
-				delete pickable_deck_cards[card_id];
-				console.log('cannot pick ' + card_id +  ': no targets');
+				delete temp_pickable_deck_cards[card_id];
+				//console.log('cannot pick ' + card_id +  ': no targets');
 			}
+		
+		});
+		if(count_object(temp_pickable_deck_cards) > 0)
+		{
+			pickable_deck_cards = temp_pickable_deck_cards;
+			//console.log('pickable cards left: ' + count_object(temp_pickable_deck_cards));
 		}
-	});
+		else
+		{
+			//console.log('no cards to pick!');
+		}
+	}
 	return pickable_deck_cards;
 }
 
