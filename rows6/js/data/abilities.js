@@ -12700,7 +12700,6 @@ var all_abilities = {
 		max_ally_units: 4,
 		cannot_proc_while_stunned: true,
 		proc_amount: 	'ability_level',
-		hero_tactics: 	['charge_ability','projectile_ability','dealt_damage_to_hero_proc_ability'],
 		targets:	{
 			0:{
 				target: 		'unit',
