@@ -11047,7 +11047,6 @@ var all_abilities = {
 		cannot_proc_while_stunned: true,
 		do_not_pause_between: 	true,
 		proc_amount: 	'ability_level',
-		hero_tactics: 	['evade_ability'],
 		targets:	{
 			0:{
 				target: 		'unit',
