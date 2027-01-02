@@ -1533,9 +1533,11 @@ var all_abilities = {
 			}
 		},
 		animation: 			'combat_zoom',
-		level_cost: 		6,
-		level_cost_hero: 	2,
-		level_cost_spell: 	3
+		base_cost:{
+			base_cost_id: 		'summon',
+			base_cost_factor: 	0.5,
+			base_cost_hero_factor: 0.5,
+		},
 	},
 	bring_automaton:{
 		description: 	'When played, this adds {LEVEL} random automaton card(s) to your hand. If your hand is full, it will add it to your deck instead.',
@@ -1683,6 +1685,7 @@ var all_abilities = {
 		hide_amount: 	true,
 		description: 	'When played, this adds {LEVEL} random food card(s) to your hand. If your hand is full, it will add it to your deck instead.',
 		proc: 			'on_play',
+		proc_amount: 	'ability_level',
 		cannot_proc_while_stunned: true,
 		targets:	{
 			0:{
@@ -1700,6 +1703,37 @@ var all_abilities = {
 				card_id: 	'random',
 				card_subtype: 	'food',
 				card_status: 	'hand',
+				amount: 	1
+			}
+		},
+		animation: 			'combat_zoom',
+		base_cost:{
+			base_cost_id: 		'summon',
+			base_cost_factor: 	0.25,
+			base_cost_hero_factor: 0.25,
+		},
+	},
+	bring_fragile_artifact:{
+		description: 	'When played, adds up to {LEVEL} fragile artifact card(s) to your hand. If your hand is full, it will add it to your deck instead.',
+		proc: 			'on_play',
+		proc_amount: 	'ability_level',
+		cannot_proc_while_stunned: true,
+		targets:	{
+			0:{
+				target: 		'hero',
+				target_amount: 	1,
+				side: 			'ally'
+			},
+		},
+		effects:{
+			0:{
+				projectile: 		'book',
+				projectile_target: 	'true_deck',
+				type: 		'add_card_to_deck',
+				subtypes: 	['summon_ally','summon_artifact','add_artifact_card_to_deck'],
+				card_id: 	'random',
+				card_type: 	'artifact',
+				has_abilities: ['fragile'],
 				amount: 	1
 			}
 		},
@@ -8582,7 +8616,10 @@ var all_abilities = {
 			},
 		},
 		animation: 			'combat_zoom',
-		level_cost: 		1,
+		base_cost:{
+			base_cost_id: 'healing',
+			base_cost_factor: 0.2,
+		},
 	},
 	final_sacrifice:{
 		description: 	'Destroys {LEVEL} ally unit(s) when destroyed.',
@@ -8841,8 +8878,11 @@ var all_abilities = {
 			}
 		},
 		animation: 			'combat_zoom',
-		level_cost: 		4,
-		level_cost_spell: 	1,
+		base_cost:{
+			base_cost_id: 		'arcane_bolt',
+			base_cost_factor: 	1,
+			base_cost_spell_factor: 0.25,
+		},
 		average_hits: 		1,
 	},
 	fire_bolt_hv:{
@@ -8869,8 +8909,11 @@ var all_abilities = {
 			}
 		},
 		animation: 		'combat_zoom',
-		level_cost: 		3,
-		level_cost_spell: 	0.75,
+		base_cost:{
+			base_cost_id: 		'arcane_bolt',
+			base_cost_factor: 	1,
+			base_cost_spell_factor: 0.25,
+		},
 		average_hits: 		1,
 	},
 	fire_breath:{
@@ -9170,16 +9213,15 @@ var all_abilities = {
 		animation: 		'attack',
 		level_cost: 	2,
 		cost_factor: 	'power',
-		average_hits: 	1,
+		average_hits: 	'ability_level',
 		additional_levels_cost: 2,
 	},
 	flame_strike_hv:{
 		name: 			'flame strike',
-		description: 	'Deals melee magical fire damage equal to its power to the nearest unit {LEVEL} time(s). Will not target the enemy hero.',
+		description: 	'Deals melee magical fire damage equal to its power to the nearest enemy unit {LEVEL} time(s). Will target the enemy hero if there is no enemy units.',
 		proc_amount: 	'ability_level',
 		cannot_proc_while_stunned: true,
 		need_power: 	true,
-		hero_tactics: 	['fire_ability'],
 		targets:	{
 			0:{
 				target: 		'unit',
@@ -9188,6 +9230,12 @@ var all_abilities = {
 				min_hp: 		1,
 				side: 			'enemy'
 			},
+			1:{
+				target: 		'hero',
+				target_amount: 	1,
+				min_hp: 		1,
+				side: 			'enemy'
+			}
 		},
 		effects:{
 			0:{
@@ -9200,7 +9248,7 @@ var all_abilities = {
 		animation: 		'attack',
 		level_cost: 	2,
 		cost_factor: 	'power',
-		average_hits: 	1,
+		average_hits: 	'ability_level',
 		additional_levels_cost: 1,
 	},
 	flaming_kills:{
@@ -12983,12 +13031,12 @@ var all_abilities = {
 		level_cost_hero: 3,
 	},
 	plated:{
-		description: 	'Has a 50% chance to reduce incoming physical damage to 0.',
+		description: 	'Has a 50% chance to reduce incoming physical damage to 1.',
 		proc: 			'max_incoming_damage',
 		reduce_chance: 	50,
 		subtypes: 		['physical'],
 		negated_by: 	['ignores_armor'],
-		amount: 		0,
+		amount: 		1,
 		targets:	{
 			0:{
 				target: 		'unit_or_hero',
@@ -17894,8 +17942,8 @@ var all_abilities = {
 		animation: 			'combat_zoom',
 		base_cost:{
 			base_cost_id: 	'summon',
-			base_cost_factor: 0.1,
-			base_cost_hero_factor: 0.2,
+			base_cost_factor: 0.05,
+			base_cost_hero_factor: 0.1,
 		},
 	},
 	summon_frog:{
