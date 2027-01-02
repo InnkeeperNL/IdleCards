@@ -1734,6 +1734,7 @@ var all_abilities = {
 				card_id: 	'random',
 				card_type: 	'artifact',
 				has_abilities: ['fragile'],
+				card_status: 	'hand',
 				amount: 	1
 			}
 		},

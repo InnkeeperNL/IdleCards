@@ -1977,7 +1977,7 @@ var all_available_cards = {
 		power: 				1,
 		armor: 				0,
 		health: 			5,
-		abilities: 			{strike: 1, redraw_fragile_artifact: 1},
+		abilities: 			{strike: 1, redraw_fragile_artifacts: 5},
 		hero_version: 			{
 			theme: 				['artifact_death_proc_ability','add_artifact_card_to_deck_ability','fragile_ability'],
 			not_theme: 			['limited_uses_ability','subtype_food','subtype_potion','counter_spell_ability'],
@@ -7016,7 +7016,7 @@ var all_available_cards = {
 		power: 				false,
 		armor: 				0,
 		health: 			false,
-		abilities: 			{reclaim: 5, fragile: 10},
+		abilities: 			{reclaim: 5, final_draw: 1, fragile: 100},
 		quote: '\"Once use by the librarians of Thull, those glasses were used for important research.\"',
 		max_in_deck: 		2,
 	},
